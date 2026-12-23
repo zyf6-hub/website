@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: shangke-naiwa
+    runtime: python
+    plan: free
+    region: singapore
+    buildCommand: "echo 'No external dependencies'"
+    startCommand: "python app.py"
+    healthCheckPath: /api/ping
+    autoDeploy: true
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.12.4"
+      - key: TZ
+        value: "Asia/Shanghai"
+      - key: PYTHONUNBUFFERED
+        value: "1"
