@@ -600,15 +600,77 @@
       <div class="step-ms">${s.ms ? (s.ms / 1000).toFixed(1) + 's' : ''}</div>
     </div>`;
   }
+  let jobBannerId = null;
+  let jobBannerTimer = null;
   function updateJobUI() {
     const job = state.job;
     const running = !!(job && job.status === 'running');
-    const btn = $('#btn-run');
-    const btnText = $('#btn-run-text');
-    if (btn) btn.disabled = running;
-    if (btnText) btnText.textContent = running ? '更新中…' : '刷新';
-    document.querySelectorAll('[data-action="run-all"], [data-action="run-news"], [data-action="run-notices"]')
-      .forEach(b => { b.disabled = running; });
+    const labels = {
+      'run-all': ['一键更新情报', '更新中…'],
+      'run-news': ['刷新资讯', '刷新中…'],
+      'run-notices': ['刷新公文', '刷新中…'],
+    };
+    Object.keys(labels).forEach(act => {
+      document.querySelectorAll('[data-action="' + act + '"]').forEach(b => {
+        b.disabled = running;
+        b.classList.toggle('is-busy', running);
+        const lb = b.querySelector('.run-label');
+        if (lb) {
+          if (!b.dataset.label) b.dataset.label = lb.textContent;
+          lb.textContent = running ? labels[act][1] : b.dataset.label;
+        }
+      });
+    });
+    const banner = $('#job-banner');
+    if (!banner) return;
+    if (!job) {
+      banner.hidden = true; banner.innerHTML = ''; jobBannerId = null;
+      return;
+    }
+    const steps = job.steps || [];
+    const total = ({ news: 6, notices: 5, all: 11 })[job.kind] || Math.max(steps.length, 1);
+    const doneCount = steps.filter(s => s.status === 'done').length;
+    const cur = steps.find(s => s.status === 'running') || steps[steps.length - 1];
+    if (running) {
+      if (jobBannerTimer) { clearTimeout(jobBannerTimer); jobBannerTimer = null; }
+      const pct = Math.max(4, Math.min(96, Math.round((doneCount + (cur && cur.status === 'running' ? 0.45 : 0)) / total * 100)));
+      if (jobBannerId !== job.id) {
+        jobBannerId = job.id;
+        banner.hidden = false;
+        banner.classList.remove('done');
+        banner.innerHTML = `<div class="job-banner-card">
+          <div class="job-mascot-wrap"><img class="job-mascot" src="/assets/naiwa/mascot-b.png" alt=""></div>
+          <div class="job-banner-main">
+            <div class="job-banner-row"><strong>奶娃正在更新情报<span class="job-dots"></span></strong><span class="job-pct">0%</span></div>
+            <div class="job-progress"><i></i></div>
+            <div class="job-stage">正在准备…</div>
+          </div>
+        </div>`;
+      }
+      banner.querySelector('.job-pct').textContent = pct + '%';
+      banner.querySelector('.job-progress i').style.width = pct + '%';
+      const stageText = cur ? (cur.name || '处理中') + (cur.detail ? ' · ' + cur.detail : '…') : '正在唤醒奶娃…';
+      banner.querySelector('.job-stage').textContent = stageText;
+    } else if (jobBannerId === job.id) {
+      // 刚结束：先把完成状态展示一下，再收起
+      const ok = job.status === 'done';
+      banner.classList.toggle('done', ok);
+      const pctEl = banner.querySelector('.job-pct');
+      const bar = banner.querySelector('.job-progress i');
+      const stageEl = banner.querySelector('.job-stage');
+      const title = banner.querySelector('.job-banner-row strong');
+      if (pctEl) pctEl.textContent = ok ? '100%' : '—';
+      if (bar) bar.style.width = '100%';
+      if (title) title.innerHTML = ok ? '情报更新完成' : '更新未完成';
+      if (stageEl) stageEl.textContent = ok ? '最新资讯与公文已整理好' : (job.error || '请稍后重试');
+      const endedId = job.id;
+      if (jobBannerTimer) clearTimeout(jobBannerTimer);
+      jobBannerTimer = setTimeout(() => {
+        if (jobBannerId === endedId) { banner.hidden = true; banner.innerHTML = ''; jobBannerId = null; }
+      }, 1800);
+    } else {
+      banner.hidden = true;
+    }
   }
 
   async function startJob(scope) {
@@ -719,7 +781,7 @@
           <h2>${greeting()}，<span class="grad">商科同学</span></h2>
           <p>商科奶娃正在为你监控 <b>${s.news_total}</b> 条多类型资讯、<b>${s.notices_total}</b> 条校园公文与 <b>${s.reminders_pending}</b> 个待办提醒。${esc(sentence)}</p>
           <div class="hero-actions">
-            <button class="btn btn-primary btn-lg" data-action="run-all">${ic('refresh')} 一键更新情报</button>
+            <button class="btn btn-primary btn-lg" data-action="run-all">${ic('refresh')} <span class="run-label">一键更新情报</span></button>
             <button class="btn btn-glass btn-lg" data-action="focus-chat">${ic('sparkles')} 问问 Agent</button>
           </div>
           <div class="hero-meta">
@@ -1090,7 +1152,7 @@
         <p>已接入 <b>新浪财经 7×24</b>、<b>新浪财经滚动</b>、<b>新浪国际</b>、<b>中国政府网·政策</b>、<b>中新网·时政</b> 五个来源，当前共 <b>${all.length}</b> 条资讯（商业财经 ${typeCounts['商业财经']} · 政策 ${typeCounts['政策']} · 国际局势 ${typeCounts['国际局势']} · 国内时政 ${typeCounts['国内时政']}），其中重点及以上 <b>${important}</b> 条。每条资讯都由 Agent 解析摘要、影响逻辑与关注建议；关注公司后，该公司的新闻会置顶并优先推送。</p>
         <div style="display:flex;gap:8px;flex-wrap:wrap">
           <a class="btn btn-soft" href="/api/export/news" data-action="export" data-type="news">${ic('download')} 导出简报</a>
-          <button class="btn btn-soft" data-action="run-news">${ic('refresh')} 刷新资讯</button>
+          <button class="btn btn-soft" data-action="run-news">${ic('refresh')} <span class="run-label">刷新资讯</span></button>
         </div>
       </div>
       ${followBar}
@@ -1194,7 +1256,7 @@
         <p>当前共 <b>${all.length}</b> 条校园公文与通知，按“重要度得分”从高到低排序。评分综合了<b>学业关键词、截止时间紧迫度、学院与年级匹配度</b>，每条都有可核查的评分依据。</p>
         <div style="display:flex;gap:8px;flex-wrap:wrap">
           <a class="btn btn-soft" href="/api/export/notices" data-action="export" data-type="notices">${ic('download')} 导出评估报告</a>
-          <button class="btn btn-soft" data-action="run-notices">${ic('refresh')} 刷新公文</button>
+          <button class="btn btn-soft" data-action="run-notices">${ic('refresh')} <span class="run-label">刷新公文</span></button>
         </div>
       </div>
       <div class="banner">
@@ -1437,7 +1499,7 @@
     return `
       <div class="page-intro fade-in">
         <p>这里记录 Agent 每次任务的<b>处理步骤、调用的工具与结果摘要</b>，可用于回溯判断依据，也可作为课程实践的过程证据。最多保留最近 30 条运行记录。</p>
-        <button class="btn btn-soft" data-action="run-all">${ic('refresh')} 立即运行一次</button>
+        <button class="btn btn-soft" data-action="run-all">${ic('refresh')} <span class="run-label">立即运行一次</span></button>
       </div>
       <div class="trace-list">${items || emptyHtml('info', '暂无运行记录', '点击「立即运行一次」后回来查看')}</div>`;
   }
