@@ -361,7 +361,7 @@
       reminders: { tab: 'nl', draft: '', showDone: true },
       traces: { openId: null, initialized: false },
     },
-    chat: { messages: [], busy: false, draft: '' },
+    chat: { messages: [], busy: false, draft: '', open: false },
   };
 
   // ------------------------------------------------ Toast
@@ -762,8 +762,37 @@
     if (s.notices_urgent > 0) sentence = `有 ${s.notices_urgent} 条公文将在 7 天内截止，记得及时处理。`;
     else if (s.news_important > 0) sentence = `今日有 ${s.news_important} 条重点商讯值得关注。`;
 
+    const chatPanel = state.chat.open ? `
+      <div class="hero-chat" id="chat-card">
+        <div class="chat-head">
+          <div class="chat-avatar"><img src="/assets/naiwa/icon-brand.png" alt=""></div>
+          <div class="chat-head-text">
+            <h3>Agent 对话台</h3>
+            <p>用一句话下达任务，Agent 会自动调用抓取、解析、评分、提醒等工具完成</p>
+          </div>
+          <button class="chat-close" data-action="focus-chat" title="收起对话台" aria-label="收起对话台">${ic('x')}</button>
+        </div>
+        ${cfg.llm_ready
+          ? `<div class="chat-api-tip ok">${ic('sparkles')}<span>已接入大模型 ${esc(cfg.llm.model || '')}，可直接对话下达任务。</span></div>`
+          : `<div class="chat-api-tip">${ic('info')}<span>对话台需要先在「设置」中接入 AI API（如 DeepSeek）才能进行智能对话，当前为规则引擎模式。</span><button class="btn btn-soft btn-sm" data-action="open-settings">去设置接入</button></div>`}
+        <div class="chat-log" id="chat-log">${renderChatLog()}</div>
+        <div class="chat-foot">
+          <div class="quick-chips">
+            <button class="quick-chip" data-action="chat-quick" data-text="来一份今日新闻简报">来一份今日新闻简报</button>
+            <button class="quick-chip" data-action="chat-quick" data-text="最近有哪些重要公文？">最近有哪些重要公文？</button>
+            <button class="quick-chip" data-action="chat-quick" data-text="明天下午3点提醒我交高数作业">明天下午3点提醒我交高数作业</button>
+            <button class="quick-chip" data-action="chat-quick" data-text="提醒我买牛奶">提醒我买牛奶</button>
+            <button class="quick-chip" data-action="chat-quick" data-text="把交高数作业改到后天下午4点">把交高数作业改到后天下午4点</button>
+          </div>
+          <div class="chat-input-row">
+            <input class="chat-input" id="chat-input" value="${esc(state.chat.draft || '')}" placeholder="例如：今天有哪些重要新闻 / 最近有什么重要公文 / 关注宁德时代 / 10分钟后提醒我取快递" autocomplete="off">
+            <button class="btn btn-primary chat-send" data-action="chat-send" id="chat-send-btn">${ic('send')} 发送</button>
+          </div>
+        </div>
+      </div>` : '';
+
     const hero = `
-      <section class="hero fade-in">
+      <section class="hero fade-in ${state.chat.open ? 'chat-open' : ''}">
         <div class="hero-visual" aria-hidden="true">
           <span class="orb orb-a"></span><span class="orb orb-b"></span>
           <div class="radar">
@@ -782,17 +811,17 @@
           <p>商科奶娃正在为你监控 <b>${s.news_total}</b> 条多类型资讯、<b>${s.notices_total}</b> 条校园公文与 <b>${s.reminders_pending}</b> 个待办提醒。${esc(sentence)}</p>
           <div class="hero-actions">
             <button class="btn btn-primary btn-lg" data-action="run-all">${ic('refresh')} <span class="run-label">一键更新情报</span></button>
-            <button class="btn btn-glass btn-lg" data-action="focus-chat">${ic('sparkles')} 问问 Agent</button>
+            <button class="btn btn-glass btn-lg ${state.chat.open ? 'is-open' : ''}" data-action="focus-chat">${ic('sparkles')} ${state.chat.open ? '收起对话台' : '问问 Agent'}</button>
           </div>
           <div class="hero-meta">
             <span class="hero-chip">${ic('sparkles')} ${cfg.llm_ready ? '大模型已连接：' + esc(cfg.llm.model) : '内置规则引擎 · 可在设置中接入大模型'}</span>
             <span class="hero-chip">${ic('clock')} 后台自动监控中</span>
           </div>
         </div>
+        ${chatPanel}
       </section>`;
 
-    const stats = `
-      <div class="stats-grid">
+    const statNews = `
         <div class="stat-card" data-action="goto" data-page="news">
           <div class="stat-ico orange"><img src="/assets/naiwa/stat-news.png" alt=""></div>
           <div>
@@ -800,7 +829,8 @@
             <div class="stat-label">新闻资讯</div>
             <div class="stat-sub">今日新增 ${s.news_today} 条 · <b>重点及以上 ${s.news_important} 条</b></div>
           </div>
-        </div>
+        </div>`;
+    const statNotices = `
         <div class="stat-card" data-action="goto" data-page="notices">
           <div class="stat-ico blue"><img src="/assets/naiwa/stat-notices.png" alt=""></div>
           <div>
@@ -808,7 +838,8 @@
             <div class="stat-label">校园公文与通知</div>
             <div class="stat-sub"><b>高重要 ${s.notices_high} 条</b> · 7 天内截止 ${s.notices_urgent} 条</div>
           </div>
-        </div>
+        </div>`;
+    const statReminders = `
         <div class="stat-card" data-action="goto" data-page="reminders">
           <div class="stat-ico teal"><img src="/assets/naiwa/stat-reminders.png" alt=""></div>
           <div>
@@ -816,8 +847,7 @@
             <div class="stat-label">待办提醒</div>
             <div class="stat-sub">今日待提醒 ${s.reminders_today} 个</div>
           </div>
-        </div>
-      </div>`;
+        </div>`;
 
     const topNews = news.slice(0, 3);
     const topNotices = notices.slice(0, 3);
@@ -897,32 +927,15 @@
         </div>
       </div>`;
 
-    const chatCard = `
-      <section class="chat-card" id="chat-card">
-        <div class="chat-head">
-          <div class="chat-avatar"><img src="/assets/naiwa/icon-brand.png" alt=""></div>
-          <div>
-            <h3>Agent 对话台</h3>
-            <p>用一句话下达任务，Agent 会自动调用抓取、解析、评分、提醒等工具完成</p>
-          </div>
-        </div>
-        <div class="chat-log" id="chat-log">${renderChatLog()}</div>
-        <div class="chat-foot">
-          <div class="quick-chips">
-            <button class="quick-chip" data-action="chat-quick" data-text="来一份今日新闻简报">来一份今日新闻简报</button>
-            <button class="quick-chip" data-action="chat-quick" data-text="最近有哪些重要公文？">最近有哪些重要公文？</button>
-            <button class="quick-chip" data-action="chat-quick" data-text="明天下午3点提醒我交高数作业">明天下午3点提醒我交高数作业</button>
-            <button class="quick-chip" data-action="chat-quick" data-text="提醒我买牛奶">提醒我买牛奶</button>
-            <button class="quick-chip" data-action="chat-quick" data-text="把交高数作业改到后天下午4点">把交高数作业改到后天下午4点</button>
-          </div>
-          <div class="chat-input-row">
-            <input class="chat-input" id="chat-input" value="${esc(state.chat.draft || '')}" placeholder="例如：今天有哪些重要新闻 / 最近有什么重要公文 / 关注宁德时代 / 10分钟后提醒我取快递" autocomplete="off">
-            <button class="btn btn-primary chat-send" data-action="chat-send" id="chat-send-btn">${ic('send')} 发送</button>
-          </div>
-        </div>
-      </section>`;
+    // 每个「统计卡 + 对应列表」组成一个模块：桌面端还原三卡一行 + 左右分栏，手机端合并成一张连续的卡片
+    const ovBody = `
+      <div class="ov-body">
+        <div class="ov-pair pair-news">${statNews}${newsCol}</div>
+        <div class="ov-pair pair-notices">${statNotices}${noticeCol}</div>
+        <div class="ov-pair pair-rems">${statReminders}${remCol}</div>
+      </div>`;
 
-    return hero + stats + `<div class="ov-grid"><div class="ov-col">${newsCol}</div><div class="ov-col">${noticeCol}${remCol}</div></div>` + chatCard;
+    return hero + ovBody;
   }
 
   function emptyHtml(iconName, title, text) {
@@ -1888,11 +1901,18 @@
       case 'run-news': startJob('news'); break;
       case 'run-notices': startJob('notices'); break;
       case 'focus-chat': {
+        const willOpen = state.page !== 'overview' ? true : !state.chat.open;
+        state.chat.open = willOpen;
         if (state.page !== 'overview') navigate('overview');
-        const card = $('#chat-card');
-        if (card) card.scrollIntoView({ behavior: 'smooth', block: 'center' });
-        const input = $('#chat-input');
-        if (input) setTimeout(() => input.focus(), 320);
+        else renderPage();
+        if (willOpen) {
+          setTimeout(() => {
+            const card = $('#chat-card');
+            if (card) card.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            const input = $('#chat-input');
+            if (input) input.focus({ preventScroll: true });
+          }, 80);
+        }
         break;
       }
       case 'chat-quick': {
@@ -2043,6 +2063,7 @@
       }
       case 'test-llm': await testLlm(); break;
       case 'save-settings': await saveSettings(); break;
+      case 'open-settings': openSettings(); break;
       case 'modal-close': closeModal(); break;
       case 'mask':
         if (el.classList.contains('modal-mask')) closeModal();

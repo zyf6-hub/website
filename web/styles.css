@@ -1592,3 +1592,89 @@ body::after { opacity: .78; }
   .job-mascot-wrap { width: 42px; height: 42px; border-radius: 13px; }
   .job-mascot { width: 34px; height: 34px; }
 }
+
+/* ============================================================
+   总览合并对话台（Hero 内可展开）与移动端「统计卡 + 列表」连体卡片
+   ============================================================ */
+.hero.chat-open .hero-visual { opacity: 0; pointer-events: none; transition: opacity .3s; }
+.hero-chat {
+  position: relative; z-index: 2; width: 100%; margin-top: 24px;
+  border-radius: 24px; overflow: hidden;
+  background: rgba(255, 255, 255, .72);
+  box-shadow: 0 18px 44px rgba(31, 41, 55, .1), inset 0 1px 0 rgba(255, 255, 255, .95);
+  animation: chatPull .45s cubic-bezier(.22, .9, .3, 1);
+}
+@keyframes chatPull {
+  from { opacity: 0; transform: translateY(-10px) scale(.98); }
+  to { opacity: 1; transform: none; }
+}
+.hero-chat .chat-head { padding: 16px 20px 10px; }
+.hero-chat .chat-head-text { min-width: 0; }
+.hero-chat .chat-head h3 { font-size: 15.5px; }
+.hero-chat .chat-head p { margin: 1px 0 0; font-size: 12px; color: var(--muted-2); line-height: 1.5; }
+.hero-chat .chat-avatar { width: 38px; height: 38px; border-radius: 12px; }
+.hero-chat .chat-close {
+  margin-left: auto; width: 30px; height: 30px; flex: none; border: 0; border-radius: 50%;
+  background: rgba(0, 0, 0, .05); color: var(--muted); display: grid; place-items: center;
+  transition: background .15s, color .15s;
+}
+.hero-chat .chat-close:hover { background: rgba(0, 0, 0, .1); color: var(--ink); }
+.hero-chat .chat-close svg { width: 15px; height: 15px; }
+.hero-chat .chat-log { padding: 6px 20px 4px; max-height: 300px; }
+.hero-chat .chat-foot { padding: 10px 20px 16px; }
+.hero-chat .quick-chips { margin-bottom: 10px; }
+.chat-api-tip {
+  display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+  margin: 2px 20px 10px; padding: 10px 13px; border-radius: 14px;
+  background: #fff6e6; color: #96590a; font-size: 12.5px; line-height: 1.5;
+  box-shadow: inset 0 0 0 1px rgba(255, 149, 0, .16);
+}
+.chat-api-tip > svg { width: 15px; height: 15px; flex: none; }
+.chat-api-tip > span { flex: 1; min-width: 150px; }
+.chat-api-tip .btn { flex: none; padding: 5px 12px; font-size: 12px; }
+.chat-api-tip.ok { background: #eaf9ee; color: #1f8a3b; box-shadow: inset 0 0 0 1px rgba(52, 199, 89, .18); }
+
+/* 总览：桌面端还原（三卡一行 + 左新闻 / 右公文与提醒） */
+.ov-body { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 18px; margin-top: 18px; align-items: start; }
+.ov-pair { display: contents; }
+.pair-news > .stat-card { grid-column: 1 / span 4; grid-row: 1; }
+.pair-notices > .stat-card { grid-column: 5 / span 4; grid-row: 1; }
+.pair-rems > .stat-card { grid-column: 9 / span 4; grid-row: 1; }
+.pair-news > .section-card { grid-column: 1 / span 7; grid-row: 2 / span 2; }
+.pair-notices > .section-card { grid-column: 8 / span 5; grid-row: 2; }
+.pair-rems > .section-card { grid-column: 8 / span 5; grid-row: 3; }
+
+@media (max-width: 1120px) {
+  .pair-news > .stat-card, .pair-notices > .stat-card, .pair-rems > .stat-card { grid-column: span 4; grid-row: 1; }
+  .pair-news > .section-card { grid-column: 1 / -1; grid-row: 2; }
+  .pair-notices > .section-card { grid-column: 1 / -1; grid-row: 3; }
+  .pair-rems > .section-card { grid-column: 1 / -1; grid-row: 4; }
+}
+
+/* 手机端：统计卡与对应列表上下相连，合成一张连续卡片 */
+@media (max-width: 680px) {
+  .ov-body { display: flex; flex-direction: column; gap: 14px; margin-top: 14px; align-items: stretch; }
+  .ov-pair { display: flex; flex-direction: column; min-width: 0; }
+  .ov-pair > .stat-card {
+    border-radius: 24px 24px 0 0; margin: 0; padding: 15px 18px;
+    background: rgba(255, 255, 255, .58);
+    box-shadow: 0 0 0 rgba(0, 0, 0, 0);
+    border-bottom: 1px solid rgba(31, 41, 55, .06);
+  }
+  .ov-pair > .stat-card:hover { transform: none; }
+  .ov-pair > .section-card {
+    border-radius: 0 0 24px 24px; margin: 0; padding: 14px 16px 12px;
+    box-shadow: 0 16px 40px rgba(31, 41, 55, .08);
+  }
+  .ov-pair > .stat-card .stat-ico { width: 44px; height: 44px; border-radius: 13px; }
+  .ov-pair > .stat-card .stat-ico img { width: 38px; height: 38px; }
+  .ov-pair > .stat-card .stat-num { font-size: 25px; }
+  .ov-pair > .section-card .card-head { margin: 2px 2px 8px; }
+  .ov-pair > .section-card .card-title { font-size: 15.5px; }
+  .hero-chat { margin-top: 18px; border-radius: 20px; }
+  .hero-chat .chat-head { padding: 14px 15px 8px; }
+  .hero-chat .chat-log { padding: 4px 15px 4px; max-height: 240px; }
+  .hero-chat .chat-foot { padding: 8px 15px 14px; }
+  .chat-api-tip { margin: 2px 15px 8px; }
+  .hero-chat .chat-send { padding: 0 14px; }
+}
