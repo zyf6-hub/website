@@ -607,6 +607,8 @@
     const btnText = $('#btn-run-text');
     if (btn) btn.disabled = running;
     if (btnText) btnText.textContent = running ? '更新中…' : '刷新';
+    document.querySelectorAll('[data-action="run-all"], [data-action="run-news"], [data-action="run-notices"]')
+      .forEach(b => { b.disabled = running; });
   }
 
   async function startJob(scope) {
@@ -717,7 +719,8 @@
           <h2>${greeting()}，<span class="grad">商科同学</span></h2>
           <p>商科奶娃正在为你监控 <b>${s.news_total}</b> 条多类型资讯、<b>${s.notices_total}</b> 条校园公文与 <b>${s.reminders_pending}</b> 个待办提醒。${esc(sentence)}</p>
           <div class="hero-actions">
-            <button class="btn btn-primary btn-lg" data-action="focus-chat">${ic('sparkles')} 问问 Agent</button>
+            <button class="btn btn-primary btn-lg" data-action="run-all">${ic('refresh')} 一键更新情报</button>
+            <button class="btn btn-glass btn-lg" data-action="focus-chat">${ic('sparkles')} 问问 Agent</button>
           </div>
           <div class="hero-meta">
             <span class="hero-chip">${ic('sparkles')} ${cfg.llm_ready ? '大模型已连接：' + esc(cfg.llm.model) : '内置规则引擎 · 可在设置中接入大模型'}</span>
@@ -1999,7 +2002,6 @@
       state.ui.traces.initialized = false;
       navigate(item.dataset.page);
     });
-    $('#btn-run').addEventListener('click', () => startJob('all'));
     $('#btn-bell').addEventListener('click', (e) => { e.stopPropagation(); toggleBell(); });
     $('#btn-settings').addEventListener('click', openSettings);
     $('#btn-share').addEventListener('click', openShareModal);
