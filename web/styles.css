@@ -1596,17 +1596,48 @@ body::after { opacity: .78; }
 /* ============================================================
    总览合并对话台（Hero 内可展开）与移动端「统计卡 + 列表」连体卡片
    ============================================================ */
-.hero.chat-open .hero-visual { opacity: 0; pointer-events: none; transition: opacity .3s; }
+/* 展开/收起：grid 行高 0fr → 1fr，实现连贯的下拉展开与上收动画 */
+.hero-chat-wrap {
+  position: relative; z-index: 2; width: 100%;
+  display: grid; grid-template-rows: 0fr;
+  visibility: hidden;
+  transition: grid-template-rows .58s cubic-bezier(.22, .9, .3, 1), visibility 0s linear .58s;
+}
+.hero.chat-open .hero-chat-wrap {
+  grid-template-rows: 1fr; visibility: visible;
+  transition: grid-template-rows .58s cubic-bezier(.22, .9, .3, 1), visibility 0s;
+}
+.hero-chat-clip { overflow: hidden; min-height: 0; }
+.hero-chat-inner {
+  padding-top: 24px; opacity: 0; transform: translateY(-18px) scale(.985);
+  transform-origin: top center;
+  transition: opacity .28s ease, transform .5s cubic-bezier(.22, .9, .3, 1);
+}
+.hero.chat-open .hero-chat-inner {
+  opacity: 1; transform: none;
+  transition: opacity .4s ease .1s, transform .58s cubic-bezier(.22, .9, .3, 1) .04s;
+}
 .hero-chat {
-  position: relative; z-index: 2; width: 100%; margin-top: 24px;
+  position: relative; z-index: 2; width: 100%;
   border-radius: 24px; overflow: hidden;
   background: rgba(255, 255, 255, .72);
   box-shadow: 0 18px 44px rgba(31, 41, 55, .1), inset 0 1px 0 rgba(255, 255, 255, .95);
-  animation: chatPull .45s cubic-bezier(.22, .9, .3, 1);
 }
-@keyframes chatPull {
-  from { opacity: 0; transform: translateY(-10px) scale(.98); }
-  to { opacity: 1; transform: none; }
+
+/* 雷达消散 / 重组粒子效果 */
+.radar { transition: opacity .45s ease, transform .62s cubic-bezier(.22, .9, .3, 1); }
+.hero .mascot, .hero .orb { transition: opacity .35s ease; }
+.hero.chat-open .radar,
+.hero.radar-wait .radar { opacity: 0; transform: scale(.84); }
+.hero.chat-open .mascot,
+.hero.chat-open .orb,
+.hero.radar-wait .mascot,
+.hero.radar-wait .orb { opacity: 0; }
+.hero-particles {
+  position: absolute; left: 50%; top: 50%;
+  width: 760px; height: 640px; transform: translate(-50%, -50%);
+  z-index: 6; pointer-events: none; opacity: 0;
+  transition: opacity .18s ease;
 }
 .hero-chat .chat-head { padding: 16px 20px 10px; }
 .hero-chat .chat-head-text { min-width: 0; }
@@ -1671,7 +1702,8 @@ body::after { opacity: .78; }
   .ov-pair > .stat-card .stat-num { font-size: 25px; }
   .ov-pair > .section-card .card-head { margin: 2px 2px 8px; }
   .ov-pair > .section-card .card-title { font-size: 15.5px; }
-  .hero-chat { margin-top: 18px; border-radius: 20px; }
+  .hero-chat-inner { padding-top: 18px; }
+  .hero-chat { border-radius: 20px; }
   .hero-chat .chat-head { padding: 14px 15px 8px; }
   .hero-chat .chat-log { padding: 4px 15px 4px; max-height: 240px; }
   .hero-chat .chat-foot { padding: 8px 15px 14px; }

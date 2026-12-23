@@ -584,6 +584,175 @@
     if (log) log.scrollTop = log.scrollHeight;
   }
 
+  // ------------------------------------------------ 对话台展开/收起 + 雷达粒子特效
+  const radarFx = { raf: 0, particles: [], w: 0, h: 0 };
+  function buildRadarParticles(w, h) {
+    const cx = w / 2, cy = h / 2;
+    const palette = ['#ff7a3c', '#ffb057', '#ff8f4c', '#0071e3', '#2997ff', '#34c759', '#ffffff', '#c7c7cc'];
+    const list = [];
+    for (let i = 0; i < 160; i++) {
+      const ang = Math.random() * Math.PI * 2;
+      const edge = Math.random() < 0.62;
+      const r = edge ? 127 + (Math.random() - 0.5) * 9 : Math.sqrt(Math.random()) * 118;
+      const ang2 = ang + (Math.random() - 0.5);
+      const dist = 190 + Math.random() * 230;
+      list.push({
+        bx: cx + Math.cos(ang) * r,
+        by: cy + Math.sin(ang) * r,
+        sx: cx + Math.cos(ang2) * dist * 1.1,
+        sy: cy + Math.sin(ang2) * dist * 0.88 - 16 - Math.random() * 46,
+        size: 1.1 + Math.random() * 2.3,
+        color: palette[(Math.random() * palette.length) | 0],
+        delay: Math.random() * 0.14,
+        swirl: (Math.random() - 0.5) * 70,
+      });
+    }
+    return list;
+  }
+  // 从两只奶娃的图片像素里采样出粒子，消散时按原色飘散、收起时重新聚成奶娃
+  function buildMascotParticles(cv) {
+    const cvRect = cv.getBoundingClientRect();
+    const list = [];
+    document.querySelectorAll('.hero .mascot').forEach(img => {
+      const r = img.getBoundingClientRect();
+      if (!r.width || !r.height || !img.naturalWidth) return;
+      const big = r.width > 150;
+      const sw = big ? 96 : 52;
+      const sh = Math.max(1, Math.round(sw * r.height / r.width));
+      const off = document.createElement('canvas');
+      off.width = sw; off.height = sh;
+      const octx = off.getContext('2d', { willReadFrequently: true });
+      if (!octx) return;
+      try {
+        octx.drawImage(img, 0, 0, sw, sh);
+        const data = octx.getImageData(0, 0, sw, sh).data;
+        const step = big ? 2 : 1;
+        const cx = r.left - cvRect.left + r.width / 2;
+        const cy = r.top - cvRect.top + r.height / 2;
+        for (let y = 0; y < sh; y += step) {
+          for (let x = 0; x < sw; x += step) {
+            const i = (y * sw + x) * 4;
+            if (data[i + 3] < 70) continue;
+            if (Math.random() < (big ? 0.52 : 0.45)) continue;
+            const bx = r.left - cvRect.left + (x + 0.5) / sw * r.width;
+            const by = r.top - cvRect.top + (y + 0.5) / sh * r.height;
+            const ang = Math.atan2(by - cy, bx - cx) + (Math.random() - 0.5) * 0.9;
+            const dist = (big ? 95 : 80) + Math.random() * 190;
+            list.push({
+              bx, by,
+              sx: bx + Math.cos(ang) * dist * 1.25,
+              sy: by + Math.sin(ang) * dist * 0.9 + 26 + Math.random() * 54,
+              size: (big ? 1.3 : 1.1) + Math.random() * 1.5,
+              color: 'rgb(' + data[i] + ',' + data[i + 1] + ',' + data[i + 2] + ')',
+              delay: Math.random() * 0.16,
+              swirl: (Math.random() - 0.5) * 64,
+            });
+          }
+        }
+      } catch (e) { /* 图片未加载完成时忽略 */ }
+    });
+    const max = 260;
+    if (list.length > max) {
+      for (let i = list.length - 1; i > 0; i--) {
+        const j = (Math.random() * (i + 1)) | 0;
+        const tmp = list[i]; list[i] = list[j]; list[j] = tmp;
+      }
+      list.length = max;
+    }
+    return list;
+  }
+  function runRadarFx(mode, done) {
+    const cv = document.getElementById('hero-particles');
+    if (!cv || !cv.getContext) { if (done) done(); return; }
+    const rect = cv.getBoundingClientRect();
+    if (!rect.width || !rect.height) { if (done) done(); return; }
+    const ctx = cv.getContext('2d');
+    if (!ctx) { if (done) done(); return; }
+    const dpr = Math.min(2, window.devicePixelRatio || 1);
+    const W = Math.round(rect.width), H = Math.round(rect.height);
+    if (cv.width !== Math.round(W * dpr) || cv.height !== Math.round(H * dpr)) {
+      cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+    }
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    if (!radarFx.particles.length || radarFx.w !== W || radarFx.h !== H) {
+      radarFx.particles = buildRadarParticles(W, H).concat(buildMascotParticles(cv));
+      radarFx.w = W; radarFx.h = H;
+    }
+    const dur = mode === 'out' ? 760 : 880;
+    const ease = mode === 'out'
+      ? (t => 1 - Math.pow(1 - t, 3))
+      : (t => t * t * (3 - 2 * t));
+    cancelAnimationFrame(radarFx.raf);
+    cv.style.opacity = '1';
+    const start = performance.now();
+    const frame = (now) => {
+      const raw = Math.min(1, (now - start) / dur);
+      ctx.clearRect(0, 0, W, H);
+      for (const p of radarFx.particles) {
+        const tRaw = Math.max(0, Math.min(1, (raw - p.delay) / (1 - p.delay)));
+        const t = ease(tRaw);
+        const arc = Math.sin(t * Math.PI) * p.swirl;
+        let x, y, alpha, size;
+        if (mode === 'out') {
+          x = p.bx + (p.sx - p.bx) * t + arc * 0.35;
+          y = p.by + (p.sy - p.by) * t - Math.abs(arc) * 0.2;
+          alpha = Math.max(0, 1 - t * 0.95);
+          size = p.size * (1 - t * 0.45);
+        } else {
+          x = p.sx + (p.bx - p.sx) * t + arc * 0.35;
+          y = p.sy + (p.by - p.sy) * t + Math.abs(arc) * 0.2;
+          alpha = Math.min(1, 0.15 + t * 1.1);
+          size = p.size * (0.55 + t * 0.45);
+        }
+        ctx.globalAlpha = alpha;
+        ctx.fillStyle = p.color;
+        ctx.beginPath();
+        ctx.arc(x, y, size, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      if (raw < 1) {
+        radarFx.raf = requestAnimationFrame(frame);
+      } else {
+        ctx.clearRect(0, 0, W, H);
+        cv.style.opacity = '0';
+        radarFx.raf = 0;
+        if (done) done();
+      }
+    };
+    radarFx.raf = requestAnimationFrame(frame);
+  }
+  function applyChatOpen(open, animate) {
+    state.chat.open = open;
+    const hero = document.querySelector('.hero');
+    if (!hero) return;
+    const btn = hero.querySelector('.hero-actions [data-action="focus-chat"]');
+    if (btn) {
+      btn.classList.toggle('is-open', open);
+      const label = btn.querySelector('.chat-toggle-label');
+      if (label) label.textContent = open ? '收起对话台' : '问问 Agent';
+    }
+    if (open) {
+      hero.classList.remove('radar-wait');
+      hero.classList.add('chat-open');
+      if (animate) runRadarFx('out');
+      setTimeout(() => {
+        if (!state.chat.open) return;
+        const card = document.getElementById('chat-card');
+        if (card) card.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        const input = document.getElementById('chat-input');
+        if (input) input.focus({ preventScroll: true });
+      }, 480);
+    } else {
+      hero.classList.remove('chat-open');
+      if (animate) {
+        hero.classList.add('radar-wait');
+        runRadarFx('in', () => { if (!state.chat.open) hero.classList.remove('radar-wait'); });
+      } else {
+        hero.classList.remove('radar-wait');
+      }
+    }
+  }
+
   // ------------------------------------------------ 运行面板
   function stepHtml(s, index) {
     let icoHtml;
@@ -762,34 +931,40 @@
     if (s.notices_urgent > 0) sentence = `有 ${s.notices_urgent} 条公文将在 7 天内截止，记得及时处理。`;
     else if (s.news_important > 0) sentence = `今日有 ${s.news_important} 条重点商讯值得关注。`;
 
-    const chatPanel = state.chat.open ? `
-      <div class="hero-chat" id="chat-card">
-        <div class="chat-head">
-          <div class="chat-avatar"><img src="/assets/naiwa/icon-brand.png" alt=""></div>
-          <div class="chat-head-text">
-            <h3>Agent 对话台</h3>
-            <p>用一句话下达任务，Agent 会自动调用抓取、解析、评分、提醒等工具完成</p>
+    const chatPanel = `
+      <div class="hero-chat-wrap" id="chat-card">
+        <div class="hero-chat-clip">
+          <div class="hero-chat-inner">
+            <div class="hero-chat">
+              <div class="chat-head">
+                <div class="chat-avatar"><img src="/assets/naiwa/icon-brand.png" alt=""></div>
+                <div class="chat-head-text">
+                  <h3>Agent 对话台</h3>
+                  <p>用一句话下达任务，Agent 会自动调用抓取、解析、评分、提醒等工具完成</p>
+                </div>
+                <button class="chat-close" data-action="focus-chat" title="收起对话台" aria-label="收起对话台">${ic('x')}</button>
+              </div>
+              ${cfg.llm_ready
+                ? `<div class="chat-api-tip ok">${ic('sparkles')}<span>已接入大模型 ${esc(cfg.llm.model || '')}，可直接对话下达任务。</span></div>`
+                : `<div class="chat-api-tip">${ic('info')}<span>对话台需要先在「设置」中接入 AI API（如 DeepSeek）才能进行智能对话，当前为规则引擎模式。</span><button class="btn btn-soft btn-sm" data-action="open-settings">去设置接入</button></div>`}
+              <div class="chat-log" id="chat-log">${renderChatLog()}</div>
+              <div class="chat-foot">
+                <div class="quick-chips">
+                  <button class="quick-chip" data-action="chat-quick" data-text="来一份今日新闻简报">来一份今日新闻简报</button>
+                  <button class="quick-chip" data-action="chat-quick" data-text="最近有哪些重要公文？">最近有哪些重要公文？</button>
+                  <button class="quick-chip" data-action="chat-quick" data-text="明天下午3点提醒我交高数作业">明天下午3点提醒我交高数作业</button>
+                  <button class="quick-chip" data-action="chat-quick" data-text="提醒我买牛奶">提醒我买牛奶</button>
+                  <button class="quick-chip" data-action="chat-quick" data-text="把交高数作业改到后天下午4点">把交高数作业改到后天下午4点</button>
+                </div>
+                <div class="chat-input-row">
+                  <input class="chat-input" id="chat-input" value="${esc(state.chat.draft || '')}" placeholder="例如：今天有哪些重要新闻 / 最近有什么重要公文 / 关注宁德时代 / 10分钟后提醒我取快递" autocomplete="off">
+                  <button class="btn btn-primary chat-send" data-action="chat-send" id="chat-send-btn">${ic('send')} 发送</button>
+                </div>
+              </div>
+            </div>
           </div>
-          <button class="chat-close" data-action="focus-chat" title="收起对话台" aria-label="收起对话台">${ic('x')}</button>
         </div>
-        ${cfg.llm_ready
-          ? `<div class="chat-api-tip ok">${ic('sparkles')}<span>已接入大模型 ${esc(cfg.llm.model || '')}，可直接对话下达任务。</span></div>`
-          : `<div class="chat-api-tip">${ic('info')}<span>对话台需要先在「设置」中接入 AI API（如 DeepSeek）才能进行智能对话，当前为规则引擎模式。</span><button class="btn btn-soft btn-sm" data-action="open-settings">去设置接入</button></div>`}
-        <div class="chat-log" id="chat-log">${renderChatLog()}</div>
-        <div class="chat-foot">
-          <div class="quick-chips">
-            <button class="quick-chip" data-action="chat-quick" data-text="来一份今日新闻简报">来一份今日新闻简报</button>
-            <button class="quick-chip" data-action="chat-quick" data-text="最近有哪些重要公文？">最近有哪些重要公文？</button>
-            <button class="quick-chip" data-action="chat-quick" data-text="明天下午3点提醒我交高数作业">明天下午3点提醒我交高数作业</button>
-            <button class="quick-chip" data-action="chat-quick" data-text="提醒我买牛奶">提醒我买牛奶</button>
-            <button class="quick-chip" data-action="chat-quick" data-text="把交高数作业改到后天下午4点">把交高数作业改到后天下午4点</button>
-          </div>
-          <div class="chat-input-row">
-            <input class="chat-input" id="chat-input" value="${esc(state.chat.draft || '')}" placeholder="例如：今天有哪些重要新闻 / 最近有什么重要公文 / 关注宁德时代 / 10分钟后提醒我取快递" autocomplete="off">
-            <button class="btn btn-primary chat-send" data-action="chat-send" id="chat-send-btn">${ic('send')} 发送</button>
-          </div>
-        </div>
-      </div>` : '';
+      </div>`;
 
     const hero = `
       <section class="hero fade-in ${state.chat.open ? 'chat-open' : ''}">
@@ -804,6 +979,7 @@
           </div>
           <img class="mascot mascot-main" src="/assets/naiwa/mascot.png" alt="">
           <img class="mascot mascot-side" src="/assets/naiwa/mascot-b.png" alt="">
+          <canvas class="hero-particles" id="hero-particles" aria-hidden="true"></canvas>
         </div>
         <div class="hero-inner">
           <div class="hero-eyebrow"><span class="live-dot"></span>${esc(todayLabel())} · ${esc(cfg.profile.school)}${esc(cfg.profile.college)} · ${esc(cfg.profile.grade)}</div>
@@ -811,7 +987,7 @@
           <p>商科奶娃正在为你监控 <b>${s.news_total}</b> 条多类型资讯、<b>${s.notices_total}</b> 条校园公文与 <b>${s.reminders_pending}</b> 个待办提醒。${esc(sentence)}</p>
           <div class="hero-actions">
             <button class="btn btn-primary btn-lg" data-action="run-all">${ic('refresh')} <span class="run-label">一键更新情报</span></button>
-            <button class="btn btn-glass btn-lg ${state.chat.open ? 'is-open' : ''}" data-action="focus-chat">${ic('sparkles')} ${state.chat.open ? '收起对话台' : '问问 Agent'}</button>
+            <button class="btn btn-glass btn-lg ${state.chat.open ? 'is-open' : ''}" data-action="focus-chat">${ic('sparkles')} <span class="chat-toggle-label">${state.chat.open ? '收起对话台' : '问问 Agent'}</span></button>
           </div>
           <div class="hero-meta">
             <span class="hero-chip">${ic('sparkles')} ${cfg.llm_ready ? '大模型已连接：' + esc(cfg.llm.model) : '内置规则引擎 · 可在设置中接入大模型'}</span>
@@ -996,6 +1172,10 @@
     });
     updateChatLog();
     await reloadState(true);
+    if (state.chat.open) {
+      const inp = $('#chat-input');
+      if (inp) inp.focus({ preventScroll: true });
+    }
   }
 
   // ------------------------------------------------ 商业新闻
@@ -1901,18 +2081,12 @@
       case 'run-news': startJob('news'); break;
       case 'run-notices': startJob('notices'); break;
       case 'focus-chat': {
-        const willOpen = state.page !== 'overview' ? true : !state.chat.open;
-        state.chat.open = willOpen;
-        if (state.page !== 'overview') navigate('overview');
-        else renderPage();
-        if (willOpen) {
-          setTimeout(() => {
-            const card = $('#chat-card');
-            if (card) card.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-            const input = $('#chat-input');
-            if (input) input.focus({ preventScroll: true });
-          }, 80);
+        if (state.page !== 'overview') {
+          state.chat.open = true;
+          navigate('overview');
+          break;
         }
+        applyChatOpen(!state.chat.open, true);
         break;
       }
       case 'chat-quick': {
