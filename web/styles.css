@@ -858,7 +858,8 @@ svg { display: block; }
   .sidebar-foot { margin-top: 0; flex-direction: row; align-items: center; flex: none; padding-top: 0; }
   .engine-card { display: none; }
   .main { margin-left: 0; }
-  .topbar { padding: 16px 20px 10px; }
+  /* 窄屏侧栏已变成顶部固定横条，标题栏不再吸顶，避免滚动时两条 UI 叠在一起 */
+  .topbar { position: static; padding: 16px 20px 10px; }
   .view { padding: 8px 20px 70px; }
   .job-strip { margin: 8px 20px 0; }
   .bell-panel { position: fixed; right: 14px; top: 68px; width: min(384px, calc(100vw - 28px)); }

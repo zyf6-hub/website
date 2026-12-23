@@ -132,7 +132,7 @@
   const sfxUrl = (name) => '/assets/sfx/' + name + '.mp3?v=4';
   // 重点按钮的固定音效（与语义或之前偏好一致，各不重复）
   const SFX_FIXED = {
-    'id:btn-run': 'n33',          // 一键更新情报 → 一大波僵尸即将来袭
+    'id:btn-run': 'n33',          // 刷新 → 一大波僵尸即将来袭
     'id:btn-bell': 'n30',         // 消息铃铛 → MAN!
     'id:btn-sound': 'n35',        // 顶部静音键 → 马
     'id:btn-sound-side': 'n34',   // 侧栏静音键 → 你又叹
@@ -600,51 +600,13 @@
       <div class="step-ms">${s.ms ? (s.ms / 1000).toFixed(1) + 's' : ''}</div>
     </div>`;
   }
-  function renderRunPanel() {
-    const job = state.job;
-    if (!job) return '';
-    const running = job.status === 'running';
-    const statusText = running ? '运行中' : job.status === 'done' ? '已完成' : '失败';
-    const kindLabel = { news: '新闻情报', notices: '校园公文', all: '新闻 + 公文', chat: '对话任务' }[job.kind] || '任务';
-    const duration = job.duration_ms ? (job.duration_ms / 1000).toFixed(1) + 's' : (running ? '…' : '—');
-    const steps = job.steps || [];
-    return `<div class="run-head">
-        <div class="run-title-wrap">
-          <h3>${esc(job.title || 'Agent 运行')}</h3>
-          <span class="run-status ${esc(job.status || '')}">${statusText}</span>
-        </div>
-        <span class="run-meta">${kindLabel} · ${steps.length} 个步骤 · 耗时 ${duration}</span>
-      </div>
-      ${job.error ? `<div class="run-empty" style="color:var(--red)">${esc(job.error)}</div>` : ''}
-      ${steps.length ? `<div class="run-steps">${steps.map((s, i) => stepHtml(s, i)).join('')}</div>`
-        : `<div class="run-empty">${running ? '正在准备任务…' : '本次任务没有步骤记录'}</div>`}`;
-  }
   function updateJobUI() {
     const job = state.job;
     const running = !!(job && job.status === 'running');
     const btn = $('#btn-run');
     const btnText = $('#btn-run-text');
     if (btn) btn.disabled = running;
-    if (btnText) btnText.textContent = running ? '情报更新中…' : '一键更新情报';
-    const strip = $('#job-strip');
-    if (strip) {
-      if (running) {
-        strip.hidden = false;
-        const steps = job.steps || [];
-        const cur = steps.find(s => s.status === 'running') || steps[steps.length - 1];
-        strip.innerHTML = `<span class="spin"></span><b>${esc(job.title || 'Agent 正在工作')}</b><span>${steps.length} 个步骤</span>
-          <span class="job-strip-detail">${cur ? esc(cur.name + (cur.detail ? '：' + cur.detail : '…')) : '正在准备…'}</span>`;
-      } else {
-        strip.hidden = true;
-        strip.innerHTML = '';
-      }
-    }
-    const slot = $('#run-panel-slot');
-    if (slot) {
-      const html = renderRunPanel();
-      slot.innerHTML = html;
-      slot.hidden = !html;
-    }
+    if (btnText) btnText.textContent = running ? '更新中…' : '刷新';
   }
 
   async function startJob(scope) {
@@ -755,16 +717,14 @@
           <h2>${greeting()}，<span class="grad">商科同学</span></h2>
           <p>商科奶娃正在为你监控 <b>${s.news_total}</b> 条多类型资讯、<b>${s.notices_total}</b> 条校园公文与 <b>${s.reminders_pending}</b> 个待办提醒。${esc(sentence)}</p>
           <div class="hero-actions">
-            <button class="btn btn-primary btn-lg" data-action="run-all">${ic('refresh')} 一键更新情报</button>
-            <button class="btn btn-glass btn-lg" data-action="focus-chat">${ic('sparkles')} 问问 Agent</button>
+            <button class="btn btn-primary btn-lg" data-action="focus-chat">${ic('sparkles')} 问问 Agent</button>
           </div>
           <div class="hero-meta">
             <span class="hero-chip">${ic('sparkles')} ${cfg.llm_ready ? '大模型已连接：' + esc(cfg.llm.model) : '内置规则引擎 · 可在设置中接入大模型'}</span>
             <span class="hero-chip">${ic('clock')} 后台自动监控中</span>
           </div>
         </div>
-      </section>
-      <section class="run-card" id="run-panel-slot" ${state.job ? '' : 'hidden'}>${renderRunPanel()}</section>`;
+      </section>`;
 
     const stats = `
       <div class="stats-grid">
@@ -823,7 +783,7 @@
                 </div>
               </div>
             </div>`;
-          }).join('') : emptyHtml('news', '暂无新闻资讯', '点击右上角「一键更新情报」立即抓取并解析')}
+          }).join('') : emptyHtml('news', '暂无新闻资讯', '点击右上角「刷新」立即抓取并解析')}
         </div>
       </div>`;
 
@@ -849,7 +809,7 @@
                 </div>
               </div>
             </div>`;
-          }).join('') : emptyHtml('notice', '暂无公文数据', '点击「一键更新情报」抓取学院与教务通知')}
+          }).join('') : emptyHtml('notice', '暂无公文数据', '点击右上角「刷新」抓取学院与教务通知')}
         </div>
       </div>`;
 
@@ -1127,7 +1087,7 @@
         <p>已接入 <b>新浪财经 7×24</b>、<b>新浪财经滚动</b>、<b>新浪国际</b>、<b>中国政府网·政策</b>、<b>中新网·时政</b> 五个来源，当前共 <b>${all.length}</b> 条资讯（商业财经 ${typeCounts['商业财经']} · 政策 ${typeCounts['政策']} · 国际局势 ${typeCounts['国际局势']} · 国内时政 ${typeCounts['国内时政']}），其中重点及以上 <b>${important}</b> 条。每条资讯都由 Agent 解析摘要、影响逻辑与关注建议；关注公司后，该公司的新闻会置顶并优先推送。</p>
         <div style="display:flex;gap:8px;flex-wrap:wrap">
           <a class="btn btn-soft" href="/api/export/news" data-action="export" data-type="news">${ic('download')} 导出简报</a>
-          <button class="btn btn-primary" data-action="run-news">${ic('refresh')} 刷新资讯</button>
+          <button class="btn btn-soft" data-action="run-news">${ic('refresh')} 刷新资讯</button>
         </div>
       </div>
       ${followBar}
@@ -1231,7 +1191,7 @@
         <p>当前共 <b>${all.length}</b> 条校园公文与通知，按“重要度得分”从高到低排序。评分综合了<b>学业关键词、截止时间紧迫度、学院与年级匹配度</b>，每条都有可核查的评分依据。</p>
         <div style="display:flex;gap:8px;flex-wrap:wrap">
           <a class="btn btn-soft" href="/api/export/notices" data-action="export" data-type="notices">${ic('download')} 导出评估报告</a>
-          <button class="btn btn-primary" data-action="run-notices">${ic('refresh')} 刷新公文</button>
+          <button class="btn btn-soft" data-action="run-notices">${ic('refresh')} 刷新公文</button>
         </div>
       </div>
       <div class="banner">
@@ -1474,9 +1434,9 @@
     return `
       <div class="page-intro fade-in">
         <p>这里记录 Agent 每次任务的<b>处理步骤、调用的工具与结果摘要</b>，可用于回溯判断依据，也可作为课程实践的过程证据。最多保留最近 30 条运行记录。</p>
-        <button class="btn btn-primary" data-action="run-all">${ic('refresh')} 运行一次完整任务</button>
+        <button class="btn btn-soft" data-action="run-all">${ic('refresh')} 立即运行一次</button>
       </div>
-      <div class="trace-list">${items || emptyHtml('info', '暂无运行记录', '点击「运行一次完整任务」后回来查看')}</div>`;
+      <div class="trace-list">${items || emptyHtml('info', '暂无运行记录', '点击「立即运行一次」后回来查看')}</div>`;
   }
 
   // ------------------------------------------------ 设置弹窗
