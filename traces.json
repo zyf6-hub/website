@@ -1,0 +1,2178 @@
+[
+ {
+  "id": "job_251793b2d2",
+  "kind": "all",
+  "title": "自动更新：商讯与公文",
+  "status": "done",
+  "started_at": "2026-12-23T13:52:09",
+  "finished_at": "2026-12-23T13:52:10",
+  "duration_ms": 1099,
+  "error": null,
+  "result": {
+   "news_total": 80,
+   "added": 80,
+   "pushed": 2,
+   "llm_analyzed": 0,
+   "rule_analyzed": 80,
+   "llm_error": "",
+   "first_run": true,
+   "notices_total": 21,
+   "notices_added": 21,
+   "notices_high": 4,
+   "notices_mid": 12,
+   "notices_low": 5
+  },
+  "steps": [
+   {
+    "name": "采集商业新闻",
+    "tool": "fetch_business_news",
+    "status": "done",
+    "detail": "抓取 80 条（新浪财经·7×24 40 条、新浪财经·滚动 40 条）",
+    "started_at": "2026-12-23T13:52:09",
+    "ms": 651
+   },
+   {
+    "name": "清洗、去重与分类",
+    "tool": "clean_and_classify",
+    "status": "done",
+    "detail": "去重后共 80 条（新增 80 条）；主要领域：金融市场 27、产业公司 15、综合 12",
+    "started_at": "2026-12-23T13:52:10",
+    "ms": 24
+   },
+   {
+    "name": "筛选待深度解析资讯",
+    "tool": "select_for_analysis",
+    "status": "done",
+    "detail": "规则引擎模式：共 80 条资讯，全部使用内置规则解析",
+    "started_at": "2026-12-23T13:52:10",
+    "ms": 12
+   },
+   {
+    "name": "解析商业新闻影响",
+    "tool": "analyze_news",
+    "status": "done",
+    "detail": "未配置大模型，使用内置规则引擎解析 80 条（可在大模型设置中启用深度解析）",
+    "started_at": "2026-12-23T13:52:10",
+    "ms": 23
+   },
+   {
+    "name": "重要度评估与排序",
+    "tool": "rank_and_score",
+    "status": "done",
+    "detail": "已按重要度与时效排序 80 条；首次订阅，推送最重要的 3 条",
+    "started_at": "2026-12-23T13:52:10",
+    "ms": 5
+   },
+   {
+    "name": "推送到消息中心",
+    "tool": "push_to_user",
+    "status": "done",
+    "detail": "已推送 3 条：【华为算力概念局部异动 证通电子回封；光大期货1223黄金点评：市场聚焦今；【九阳股份午后震荡走高触及涨停】九阳",
+    "started_at": "2026-12-23T13:52:10",
+    "ms": 18
+   },
+   {
+    "name": "抓取校园公文通与通知",
+    "tool": "fetch_school_notices",
+    "status": "done",
+    "detail": "商学院通知公告：列表 15 条 / 新增 12 条 / 正文成功 12；教务部信息公告：列表 10 条 / 新增 10 条 / 正文成功 10",
+    "started_at": "2026-12-23T13:52:10",
+    "ms": 317
+   },
+   {
+    "name": "抽取正文与截止时间",
+    "tool": "extract_deadline",
+    "status": "done",
+    "detail": "解析正文 21 篇，识别到截止时间 6 个（未到期 2 个），最近截止：2027年01月12日 09:00",
+    "started_at": "2026-12-23T13:52:10",
+    "ms": 1
+   },
+   {
+    "name": "匹配身份与关注点",
+    "tool": "match_profile",
+    "status": "done",
+    "detail": "面向商学院的通知 7 条，提及 2026级 的 0 条；将结合关注方向（选课、考试、竞赛、奖学金）排序",
+    "started_at": "2026-12-23T13:52:10",
+    "ms": 0
+   },
+   {
+    "name": "评估重要程度",
+    "tool": "score_importance",
+    "status": "done",
+    "detail": "规则引擎评估 21 条（未配置大模型，可在大模型设置中启用深度解读）；结果：高 4 / 中 12 / 低 5",
+    "started_at": "2026-12-23T13:52:10",
+    "ms": 10
+   },
+   {
+    "name": "生成行动建议并推送",
+    "tool": "push_to_user",
+    "status": "done",
+    "detail": "首次订阅，推送最重要的 2 条；已推送：商学院2026-2027学年第一学期；深圳技术大学商学院2025-2026",
+    "started_at": "2026-12-23T13:52:10",
+    "ms": 14
+   }
+  ],
+  "created_at": "2026-12-23T13:52:09",
+  "summary": "商讯 80 条（新增 80，推送 2）；公文 21 条（新增 21，高重要 4）"
+ },
+ {
+  "id": "job_ace5435cb3",
+  "kind": "news",
+  "title": "自动更新：商业新闻",
+  "status": "done",
+  "started_at": "2026-12-23T14:22:19",
+  "finished_at": "2026-12-23T14:22:20",
+  "duration_ms": 602,
+  "error": null,
+  "result": {
+   "news_total": 80,
+   "added": 50,
+   "pushed": 3,
+   "llm_analyzed": 0,
+   "rule_analyzed": 50,
+   "llm_error": "",
+   "first_run": false
+  },
+  "steps": [
+   {
+    "name": "采集商业新闻",
+    "tool": "fetch_business_news",
+    "status": "done",
+    "detail": "抓取 80 条（新浪财经·7×24 40 条、新浪财经·滚动 40 条）",
+    "started_at": "2026-12-23T14:22:19",
+    "ms": 525
+   },
+   {
+    "name": "清洗、去重与分类",
+    "tool": "clean_and_classify",
+    "status": "done",
+    "detail": "去重后共 80 条（新增 50 条）；主要领域：综合 18、金融市场 18、科技与AI 13",
+    "started_at": "2026-12-23T14:22:20",
+    "ms": 18
+   },
+   {
+    "name": "筛选待深度解析资讯",
+    "tool": "select_for_analysis",
+    "status": "done",
+    "detail": "规则引擎模式：共 80 条资讯，全部使用内置规则解析",
+    "started_at": "2026-12-23T14:22:20",
+    "ms": 9
+   },
+   {
+    "name": "解析商业新闻影响",
+    "tool": "analyze_news",
+    "status": "done",
+    "detail": "未配置大模型，使用内置规则引擎解析 50 条（可在大模型设置中启用深度解析）",
+    "started_at": "2026-12-23T14:22:20",
+    "ms": 18
+   },
+   {
+    "name": "重要度评估与排序",
+    "tool": "rank_and_score",
+    "status": "done",
+    "detail": "已按重要度与时效排序 80 条；新增资讯中重要度≥4 的共 3 条",
+    "started_at": "2026-12-23T14:22:20",
+    "ms": 5
+   },
+   {
+    "name": "推送到消息中心",
+    "tool": "push_to_user",
+    "status": "done",
+    "detail": "已推送 3 条：金价跌破3600美元，油价反弹与美联；【丰田汽车计划2027年全球产量达到；【2026年消费品以旧换新政策惠及超",
+    "started_at": "2026-12-23T14:22:20",
+    "ms": 16
+   }
+  ],
+  "created_at": "2026-12-23T14:22:19",
+  "summary": "商讯 80 条（新增 50，推送 3）"
+ },
+ {
+  "id": "job_529b8cbba1",
+  "kind": "all",
+  "title": "手动更新：商讯与公文",
+  "status": "done",
+  "started_at": "2026-12-23T14:35:10",
+  "finished_at": "2026-12-23T14:35:11",
+  "duration_ms": 798,
+  "error": null,
+  "result": {
+   "news_total": 80,
+   "added": 30,
+   "pushed": 1,
+   "llm_analyzed": 0,
+   "rule_analyzed": 30,
+   "llm_error": "",
+   "first_run": false,
+   "notices_total": 24,
+   "notices_added": 3,
+   "notices_high": 6,
+   "notices_mid": 13,
+   "notices_low": 5
+  },
+  "steps": [
+   {
+    "name": "采集商业新闻",
+    "tool": "fetch_business_news",
+    "status": "done",
+    "detail": "抓取 80 条（新浪财经·7×24 40 条、新浪财经·滚动 40 条）",
+    "started_at": "2026-12-23T14:35:10",
+    "ms": 532
+   },
+   {
+    "name": "清洗、去重与分类",
+    "tool": "clean_and_classify",
+    "status": "done",
+    "detail": "去重后共 80 条（新增 30 条）；主要领域：金融市场 18、产业公司 15、综合 15",
+    "started_at": "2026-12-23T14:35:11",
+    "ms": 17
+   },
+   {
+    "name": "筛选待深度解析资讯",
+    "tool": "select_for_analysis",
+    "status": "done",
+    "detail": "规则引擎模式：共 80 条资讯，全部使用内置规则解析",
+    "started_at": "2026-12-23T14:35:11",
+    "ms": 5
+   },
+   {
+    "name": "解析商业新闻影响",
+    "tool": "analyze_news",
+    "status": "done",
+    "detail": "未配置大模型，使用内置规则引擎解析 30 条（可在大模型设置中启用深度解析）",
+    "started_at": "2026-12-23T14:35:11",
+    "ms": 19
+   },
+   {
+    "name": "重要度评估与排序",
+    "tool": "rank_and_score",
+    "status": "done",
+    "detail": "已按重要度与时效排序 80 条；新增资讯中重要度≥4 的共 1 条",
+    "started_at": "2026-12-23T14:35:11",
+    "ms": 8
+   },
+   {
+    "name": "推送到消息中心",
+    "tool": "push_to_user",
+    "status": "done",
+    "detail": "已推送 1 条：【高盛：略降颐海国际目标价至21.4",
+    "started_at": "2026-12-23T14:35:11",
+    "ms": 2
+   },
+   {
+    "name": "抓取校园公文通与通知",
+    "tool": "fetch_school_notices",
+    "status": "done",
+    "detail": "商学院通知公告：列表 15 条 / 新增 3 条 / 正文成功 3；教务部信息公告：列表 10 条 / 新增 1 条 / 正文成功 1",
+    "started_at": "2026-12-23T14:35:11",
+    "ms": 159
+   },
+   {
+    "name": "抽取正文与截止时间",
+    "tool": "extract_deadline",
+    "status": "done",
+    "detail": "解析正文 24 篇，识别到截止时间 7 个（未到期 2 个），最近截止：2027年01月12日 09:00",
+    "started_at": "2026-12-23T14:35:11",
+    "ms": 1
+   },
+   {
+    "name": "匹配身份与关注点",
+    "tool": "match_profile",
+    "status": "done",
+    "detail": "面向商学院的通知 10 条，提及 2026级 的 0 条；将结合关注方向（选课、考试、竞赛、奖学金）排序",
+    "started_at": "2026-12-23T14:35:11",
+    "ms": 0
+   },
+   {
+    "name": "评估重要程度",
+    "tool": "score_importance",
+    "status": "done",
+    "detail": "规则引擎评估 24 条（未配置大模型，可在大模型设置中启用深度解读）；结果：高 6 / 中 13 / 低 5",
+    "started_at": "2026-12-23T14:35:11",
+    "ms": 12
+   },
+   {
+    "name": "生成行动建议并推送",
+    "tool": "push_to_user",
+    "status": "done",
+    "detail": "新增公文中的重要级别共 3 条；已推送：关于选派学生参加2027年夏季学期德",
+    "started_at": "2026-12-23T14:35:11",
+    "ms": 17
+   }
+  ],
+  "created_at": "2026-12-23T14:35:10",
+  "summary": "商讯 80 条（新增 30，推送 1）；公文 24 条（新增 3，高重要 6）"
+ },
+ {
+  "id": "job_a69bb2e062",
+  "kind": "news",
+  "title": "自动更新：商业新闻",
+  "status": "done",
+  "started_at": "2026-12-23T15:05:13",
+  "finished_at": "2026-12-23T15:05:14",
+  "duration_ms": 630,
+  "error": null,
+  "result": {
+   "news_total": 80,
+   "added": 52,
+   "pushed": 5,
+   "llm_analyzed": 0,
+   "rule_analyzed": 52,
+   "llm_error": "",
+   "first_run": false
+  },
+  "steps": [
+   {
+    "name": "采集商业新闻",
+    "tool": "fetch_business_news",
+    "status": "done",
+    "detail": "抓取 80 条（新浪财经·7×24 40 条、新浪财经·滚动 40 条）",
+    "started_at": "2026-12-23T15:05:13",
+    "ms": 543
+   },
+   {
+    "name": "清洗、去重与分类",
+    "tool": "clean_and_classify",
+    "status": "done",
+    "detail": "去重后共 80 条（新增 52 条）；主要领域：金融市场 26、宏观经济 14、科技与AI 13",
+    "started_at": "2026-12-23T15:05:14",
+    "ms": 16
+   },
+   {
+    "name": "筛选待深度解析资讯",
+    "tool": "select_for_analysis",
+    "status": "done",
+    "detail": "规则引擎模式：共 80 条资讯，全部使用内置规则解析",
+    "started_at": "2026-12-23T15:05:14",
+    "ms": 8
+   },
+   {
+    "name": "解析商业新闻影响",
+    "tool": "analyze_news",
+    "status": "done",
+    "detail": "未配置大模型，使用内置规则引擎解析 52 条（可在大模型设置中启用深度解析）",
+    "started_at": "2026-12-23T15:05:14",
+    "ms": 15
+   },
+   {
+    "name": "重要度评估与排序",
+    "tool": "rank_and_score",
+    "status": "done",
+    "detail": "已按重要度与时效排序 80 条；新增资讯中重要度≥4 的共 5 条",
+    "started_at": "2026-12-23T15:05:14",
+    "ms": 4
+   },
+   {
+    "name": "推送到消息中心",
+    "tool": "push_to_user",
+    "status": "done",
+    "detail": "已推送 5 条：【A股收评：创业板指、科创50指数均；【围绕“同圆飞天梦、携手叩苍穹”主题；【美国芯片出口管制法案、英伟达评级下；特朗普开始觊觎美国红十字会大楼；黄金反弹可能抢跑美联储！道明证券勾勒",
+    "started_at": "2026-12-23T15:05:14",
+    "ms": 32
+   }
+  ],
+  "created_at": "2026-12-23T15:05:13",
+  "summary": "商讯 80 条（新增 52，推送 5）"
+ },
+ {
+  "id": "job_dcbd4a528e",
+  "kind": "all",
+  "title": "自动更新：商讯与公文",
+  "status": "done",
+  "started_at": "2026-12-23T15:35:20",
+  "finished_at": "2026-12-23T15:35:21",
+  "duration_ms": 891,
+  "error": null,
+  "result": {
+   "news_total": 80,
+   "added": 55,
+   "pushed": 0,
+   "llm_analyzed": 0,
+   "rule_analyzed": 55,
+   "llm_error": "",
+   "first_run": false,
+   "notices_total": 24,
+   "notices_added": 0,
+   "notices_high": 6,
+   "notices_mid": 13,
+   "notices_low": 5
+  },
+  "steps": [
+   {
+    "name": "采集商业新闻",
+    "tool": "fetch_business_news",
+    "status": "done",
+    "detail": "抓取 80 条（新浪财经·7×24 40 条、新浪财经·滚动 40 条）",
+    "started_at": "2026-12-23T15:35:20",
+    "ms": 602
+   },
+   {
+    "name": "清洗、去重与分类",
+    "tool": "clean_and_classify",
+    "status": "done",
+    "detail": "去重后共 80 条（新增 55 条）；主要领域：金融市场 21、宏观经济 14、国际经贸 12",
+    "started_at": "2026-12-23T15:35:20",
+    "ms": 19
+   },
+   {
+    "name": "筛选待深度解析资讯",
+    "tool": "select_for_analysis",
+    "status": "done",
+    "detail": "规则引擎模式：共 80 条资讯，全部使用内置规则解析",
+    "started_at": "2026-12-23T15:35:20",
+    "ms": 10
+   },
+   {
+    "name": "解析商业新闻影响",
+    "tool": "analyze_news",
+    "status": "done",
+    "detail": "未配置大模型，使用内置规则引擎解析 55 条（可在大模型设置中启用深度解析）",
+    "started_at": "2026-12-23T15:35:20",
+    "ms": 22
+   },
+   {
+    "name": "重要度评估与排序",
+    "tool": "rank_and_score",
+    "status": "done",
+    "detail": "已按重要度与时效排序 80 条；新增资讯中重要度≥4 的共 5 条",
+    "started_at": "2026-12-23T15:35:20",
+    "ms": 7
+   },
+   {
+    "name": "推送到消息中心",
+    "tool": "push_to_user",
+    "status": "done",
+    "detail": "已推送 5 条：【中方期待同湄公河国家打造澜湄家园】；【多地支持公积金用于装修 二手房成交；【状态良好！；李强将出席澜沧江—湄公河合作第五次领；【泰国央行维持基准利率不变 上调20",
+    "started_at": "2026-12-23T15:35:20",
+    "ms": 36
+   },
+   {
+    "name": "抓取校园公文通与通知",
+    "tool": "fetch_school_notices",
+    "status": "done",
+    "detail": "商学院通知公告：列表 15 条 / 新增 0 条 / 正文成功 0；教务部信息公告：列表 10 条 / 新增 1 条 / 正文成功 1",
+    "started_at": "2026-12-23T15:35:21",
+    "ms": 123
+   },
+   {
+    "name": "抽取正文与截止时间",
+    "tool": "extract_deadline",
+    "status": "done",
+    "detail": "解析正文 24 篇，识别到截止时间 7 个（未到期 2 个），最近截止：2027年01月12日 09:00",
+    "started_at": "2026-12-23T15:35:21",
+    "ms": 2
+   },
+   {
+    "name": "匹配身份与关注点",
+    "tool": "match_profile",
+    "status": "done",
+    "detail": "面向商学院的通知 10 条，提及 2026级 的 0 条；将结合关注方向（选课、考试、竞赛、奖学金）排序",
+    "started_at": "2026-12-23T15:35:21",
+    "ms": 0
+   },
+   {
+    "name": "评估重要程度",
+    "tool": "score_importance",
+    "status": "done",
+    "detail": "规则引擎评估 24 条（未配置大模型，可在大模型设置中启用深度解读）；结果：高 6 / 中 13 / 低 5",
+    "started_at": "2026-12-23T15:35:21",
+    "ms": 15
+   },
+   {
+    "name": "生成行动建议并推送",
+    "tool": "push_to_user",
+    "status": "done",
+    "detail": "本轮没有新的重点公文需要推送",
+    "started_at": "2026-12-23T15:35:21",
+    "ms": 26
+   }
+  ],
+  "created_at": "2026-12-23T15:35:20",
+  "summary": "商讯 80 条（新增 55，推送 0）；公文 24 条（新增 0，高重要 6）"
+ },
+ {
+  "id": "job_45852deb3a",
+  "kind": "news",
+  "title": "自动更新：商业新闻",
+  "status": "done",
+  "started_at": "2026-12-23T16:05:27",
+  "finished_at": "2026-12-23T16:05:27",
+  "duration_ms": 580,
+  "error": null,
+  "result": {
+   "news_total": 80,
+   "added": 53,
+   "pushed": 1,
+   "llm_analyzed": 0,
+   "rule_analyzed": 53,
+   "llm_error": "",
+   "first_run": false
+  },
+  "steps": [
+   {
+    "name": "采集商业新闻",
+    "tool": "fetch_business_news",
+    "status": "done",
+    "detail": "抓取 80 条（新浪财经·7×24 40 条、新浪财经·滚动 40 条）",
+    "started_at": "2026-12-23T16:05:27",
+    "ms": 515
+   },
+   {
+    "name": "清洗、去重与分类",
+    "tool": "clean_and_classify",
+    "status": "done",
+    "detail": "去重后共 80 条（新增 53 条）；主要领域：产业公司 27、金融市场 15、综合 13",
+    "started_at": "2026-12-23T16:05:27",
+    "ms": 19
+   },
+   {
+    "name": "筛选待深度解析资讯",
+    "tool": "select_for_analysis",
+    "status": "done",
+    "detail": "规则引擎模式：共 80 条资讯，全部使用内置规则解析",
+    "started_at": "2026-12-23T16:05:27",
+    "ms": 9
+   },
+   {
+    "name": "解析商业新闻影响",
+    "tool": "analyze_news",
+    "status": "done",
+    "detail": "未配置大模型，使用内置规则引擎解析 53 条（可在大模型设置中启用深度解析）",
+    "started_at": "2026-12-23T16:05:27",
+    "ms": 18
+   },
+   {
+    "name": "重要度评估与排序",
+    "tool": "rank_and_score",
+    "status": "done",
+    "detail": "已按重要度与时效排序 80 条；新增资讯中重要度≥4 的共 1 条",
+    "started_at": "2026-12-23T16:05:27",
+    "ms": 5
+   },
+   {
+    "name": "推送到消息中心",
+    "tool": "push_to_user",
+    "status": "done",
+    "detail": "已推送 1 条：泰国央行：加息将取决于经济实力。",
+    "started_at": "2026-12-23T16:05:27",
+    "ms": 3
+   }
+  ],
+  "created_at": "2026-12-23T16:05:27",
+  "summary": "商讯 80 条（新增 53，推送 1）"
+ },
+ {
+  "id": "job_746e49d73e",
+  "kind": "all",
+  "title": "自动更新：商讯与公文",
+  "status": "done",
+  "started_at": "2026-12-23T16:35:33",
+  "finished_at": "2026-12-23T16:35:34",
+  "duration_ms": 983,
+  "error": null,
+  "result": {
+   "news_total": 80,
+   "added": 55,
+   "pushed": 0,
+   "llm_analyzed": 0,
+   "rule_analyzed": 55,
+   "llm_error": "",
+   "first_run": false,
+   "notices_total": 24,
+   "notices_added": 0,
+   "notices_high": 6,
+   "notices_mid": 13,
+   "notices_low": 5
+  },
+  "steps": [
+   {
+    "name": "采集商业新闻",
+    "tool": "fetch_business_news",
+    "status": "done",
+    "detail": "抓取 80 条（新浪财经·7×24 40 条、新浪财经·滚动 40 条）",
+    "started_at": "2026-12-23T16:35:33",
+    "ms": 581
+   },
+   {
+    "name": "清洗、去重与分类",
+    "tool": "clean_and_classify",
+    "status": "done",
+    "detail": "去重后共 80 条（新增 55 条）；主要领域：产业公司 31、金融市场 13、综合 12",
+    "started_at": "2026-12-23T16:35:34",
+    "ms": 29
+   },
+   {
+    "name": "筛选待深度解析资讯",
+    "tool": "select_for_analysis",
+    "status": "done",
+    "detail": "规则引擎模式：共 80 条资讯，全部使用内置规则解析",
+    "started_at": "2026-12-23T16:35:34",
+    "ms": 13
+   },
+   {
+    "name": "解析商业新闻影响",
+    "tool": "analyze_news",
+    "status": "done",
+    "detail": "未配置大模型，使用内置规则引擎解析 55 条（可在大模型设置中启用深度解析）",
+    "started_at": "2026-12-23T16:35:34",
+    "ms": 33
+   },
+   {
+    "name": "重要度评估与排序",
+    "tool": "rank_and_score",
+    "status": "done",
+    "detail": "已按重要度与时效排序 80 条；新增资讯中重要度≥4 的共 4 条",
+    "started_at": "2026-12-23T16:35:34",
+    "ms": 8
+   },
+   {
+    "name": "推送到消息中心",
+    "tool": "push_to_user",
+    "status": "done",
+    "detail": "已推送 4 条：欧洲央行管委希姆库斯：我认为加息并未；【斯菱智驱：重大资产购买事项正有序推；【英洛华今日涨停，1家机构专用席位净；002242又启动了，年内涨幅近26",
+    "started_at": "2026-12-23T16:35:34",
+    "ms": 69
+   },
+   {
+    "name": "抓取校园公文通与通知",
+    "tool": "fetch_school_notices",
+    "status": "done",
+    "detail": "商学院通知公告：列表 15 条 / 新增 0 条 / 正文成功 0；教务部信息公告：列表 10 条 / 新增 1 条 / 正文成功 1",
+    "started_at": "2026-12-23T16:35:34",
+    "ms": 125
+   },
+   {
+    "name": "抽取正文与截止时间",
+    "tool": "extract_deadline",
+    "status": "done",
+    "detail": "解析正文 24 篇，识别到截止时间 7 个（未到期 2 个），最近截止：2027年01月12日 09:00",
+    "started_at": "2026-12-23T16:35:34",
+    "ms": 2
+   },
+   {
+    "name": "匹配身份与关注点",
+    "tool": "match_profile",
+    "status": "done",
+    "detail": "面向商学院的通知 10 条，提及 2026级 的 0 条；将结合关注方向（选课、考试、竞赛、奖学金）排序",
+    "started_at": "2026-12-23T16:35:34",
+    "ms": 0
+   },
+   {
+    "name": "评估重要程度",
+    "tool": "score_importance",
+    "status": "done",
+    "detail": "规则引擎评估 24 条（未配置大模型，可在大模型设置中启用深度解读）；结果：高 6 / 中 13 / 低 5",
+    "started_at": "2026-12-23T16:35:34",
+    "ms": 20
+   },
+   {
+    "name": "生成行动建议并推送",
+    "tool": "push_to_user",
+    "status": "done",
+    "detail": "本轮没有新的重点公文需要推送",
+    "started_at": "2026-12-23T16:35:34",
+    "ms": 51
+   }
+  ],
+  "created_at": "2026-12-23T16:35:33",
+  "summary": "商讯 80 条（新增 55，推送 0）；公文 24 条（新增 0，高重要 6）"
+ },
+ {
+  "id": "job_5ca92f31eb",
+  "kind": "news",
+  "title": "自动更新：商业新闻",
+  "status": "done",
+  "started_at": "2026-12-23T17:05:41",
+  "finished_at": "2026-12-23T17:05:42",
+  "duration_ms": 589,
+  "error": null,
+  "result": {
+   "news_total": 80,
+   "added": 46,
+   "pushed": 0,
+   "llm_analyzed": 0,
+   "rule_analyzed": 46,
+   "llm_error": "",
+   "first_run": false
+  },
+  "steps": [
+   {
+    "name": "采集商业新闻",
+    "tool": "fetch_business_news",
+    "status": "done",
+    "detail": "抓取 80 条（新浪财经·7×24 40 条、新浪财经·滚动 40 条）",
+    "started_at": "2026-12-23T17:05:41",
+    "ms": 525
+   },
+   {
+    "name": "清洗、去重与分类",
+    "tool": "clean_and_classify",
+    "status": "done",
+    "detail": "去重后共 80 条（新增 46 条）；主要领域：产业公司 32、金融市场 23、综合 8",
+    "started_at": "2026-12-23T17:05:42",
+    "ms": 20
+   },
+   {
+    "name": "筛选待深度解析资讯",
+    "tool": "select_for_analysis",
+    "status": "done",
+    "detail": "规则引擎模式：共 80 条资讯，全部使用内置规则解析",
+    "started_at": "2026-12-23T17:05:42",
+    "ms": 9
+   },
+   {
+    "name": "解析商业新闻影响",
+    "tool": "analyze_news",
+    "status": "done",
+    "detail": "未配置大模型，使用内置规则引擎解析 46 条（可在大模型设置中启用深度解析）",
+    "started_at": "2026-12-23T17:05:42",
+    "ms": 17
+   },
+   {
+    "name": "重要度评估与排序",
+    "tool": "rank_and_score",
+    "status": "done",
+    "detail": "已按重要度与时效排序 80 条；新增资讯中重要度≥4 的共 0 条",
+    "started_at": "2026-12-23T17:05:42",
+    "ms": 6
+   },
+   {
+    "name": "推送到消息中心",
+    "tool": "push_to_user",
+    "status": "done",
+    "detail": "本轮没有新的重点资讯需要推送",
+    "started_at": "2026-12-23T17:05:42",
+    "ms": 0
+   }
+  ],
+  "created_at": "2026-12-23T17:05:41",
+  "summary": "商讯 80 条（新增 46，推送 0）"
+ },
+ {
+  "id": "chat_3881fc026c",
+  "kind": "chat",
+  "title": "对话：关注比亚迪",
+  "status": "done",
+  "started_at": "2026-12-23T17:26:39",
+  "finished_at": "2026-12-23T17:26:39",
+  "duration_ms": 0,
+  "created_at": "2026-12-23T17:26:39",
+  "steps": [
+   {
+    "name": "识别用户意图",
+    "tool": "intent_router",
+    "status": "done",
+    "detail": "识别为「关注公司」任务",
+    "ms": 0
+   },
+   {
+    "name": "更新关注列表",
+    "tool": "watchlist",
+    "status": "done",
+    "detail": "已关注「比亚迪」，当前资讯中命中 2 条并已置顶",
+    "ms": 0
+   }
+  ],
+  "result": {},
+  "error": null,
+  "summary": "已关注「比亚迪」。 接下来：它的相关新闻会排在商业新闻列表最前，并在更新时优先推送给你。当前资讯中命中 2 条，已置顶。",
+  "user_input": "关注比亚迪"
+ },
+ {
+  "id": "chat_2e532bca65",
+  "kind": "chat",
+  "title": "对话：我关注了哪些公司",
+  "status": "done",
+  "started_at": "2026-12-23T17:26:39",
+  "finished_at": "2026-12-23T17:26:39",
+  "duration_ms": 0,
+  "created_at": "2026-12-23T17:26:39",
+  "steps": [
+   {
+    "name": "识别用户意图",
+    "tool": "intent_router",
+    "status": "done",
+    "detail": "识别为「查看关注公司」任务",
+    "ms": 0
+   },
+   {
+    "name": "读取关注列表",
+    "tool": "watchlist",
+    "status": "done",
+    "detail": "当前关注 2 家公司",
+    "ms": 0
+   }
+  ],
+  "result": {},
+  "error": null,
+  "summary": "你当前关注了 2 家公司：特斯拉、比亚迪。 它们的相关新闻会排在商业新闻列表最前，并在推送时优先通知你。",
+  "user_input": "我关注了哪些公司"
+ },
+ {
+  "id": "chat_589d0b29e2",
+  "kind": "chat",
+  "title": "对话：帮我关注一下宁德时代",
+  "status": "done",
+  "started_at": "2026-12-23T17:26:39",
+  "finished_at": "2026-12-23T17:26:39",
+  "duration_ms": 0,
+  "created_at": "2026-12-23T17:26:39",
+  "steps": [
+   {
+    "name": "识别用户意图",
+    "tool": "intent_router",
+    "status": "done",
+    "detail": "识别为「关注公司」任务",
+    "ms": 0
+   },
+   {
+    "name": "更新关注列表",
+    "tool": "watchlist",
+    "status": "done",
+    "detail": "已关注「宁德时代」，当前资讯中命中 2 条并已置顶",
+    "ms": 0
+   }
+  ],
+  "result": {},
+  "error": null,
+  "summary": "已关注「宁德时代」。 接下来：它的相关新闻会排在商业新闻列表最前，并在更新时优先推送给你。当前资讯中命中 2 条，已置顶。",
+  "user_input": "帮我关注一下宁德时代"
+ },
+ {
+  "id": "chat_30a5aa5e63",
+  "kind": "chat",
+  "title": "对话：取消关注比亚迪",
+  "status": "done",
+  "started_at": "2026-12-23T17:26:39",
+  "finished_at": "2026-12-23T17:26:39",
+  "duration_ms": 0,
+  "created_at": "2026-12-23T17:26:39",
+  "steps": [
+   {
+    "name": "识别用户意图",
+    "tool": "intent_router",
+    "status": "done",
+    "detail": "识别为「取消关注公司」任务",
+    "ms": 0
+   },
+   {
+    "name": "更新关注列表",
+    "tool": "watchlist",
+    "status": "done",
+    "detail": "已取消关注「比亚迪」，并重新排序资讯",
+    "ms": 0
+   }
+  ],
+  "result": {},
+  "error": null,
+  "summary": "已取消关注「比亚迪」。后续推送不再优先展示该公司的新闻。",
+  "user_input": "取消关注比亚迪"
+ },
+ {
+  "id": "job_9d1856d8fe",
+  "kind": "news",
+  "title": "手动更新：商业新闻",
+  "status": "done",
+  "started_at": "2026-12-23T17:26:39",
+  "finished_at": "2026-12-23T17:26:40",
+  "duration_ms": 641,
+  "error": null,
+  "result": {
+   "news_total": 80,
+   "added": 67,
+   "pushed": 4,
+   "llm_analyzed": 0,
+   "rule_analyzed": 67,
+   "llm_error": "",
+   "first_run": false,
+   "followed": 1
+  },
+  "steps": [
+   {
+    "name": "采集商业新闻",
+    "tool": "fetch_business_news",
+    "status": "done",
+    "detail": "抓取 80 条（新浪财经·7×24 40 条、新浪财经·滚动 40 条）",
+    "started_at": "2026-12-23T17:26:39",
+    "ms": 533
+   },
+   {
+    "name": "清洗、去重与分类",
+    "tool": "clean_and_classify",
+    "status": "done",
+    "detail": "去重后共 80 条（新增 67 条）；主要领域：产业公司 41、金融市场 24、政策监管 6",
+    "started_at": "2026-12-23T17:26:40",
+    "ms": 19
+   },
+   {
+    "name": "筛选待深度解析资讯",
+    "tool": "select_for_analysis",
+    "status": "done",
+    "detail": "规则引擎模式：共 80 条资讯，全部使用内置规则解析",
+    "started_at": "2026-12-23T17:26:40",
+    "ms": 15
+   },
+   {
+    "name": "解析商业新闻影响",
+    "tool": "analyze_news",
+    "status": "done",
+    "detail": "未配置大模型，使用内置规则引擎解析 67 条（可在大模型设置中启用深度解析）",
+    "started_at": "2026-12-23T17:26:40",
+    "ms": 27
+   },
+   {
+    "name": "重要度评估与排序",
+    "tool": "rank_and_score",
+    "status": "done",
+    "detail": "已按「关注公司 > 重要度 > 时效」排序 80 条；关注公司新增 0 条（优先推送），其他新增重要资讯（≥4）4 条；当前关注公司命中 1 条",
+    "started_at": "2026-12-23T17:26:40",
+    "ms": 5
+   },
+   {
+    "name": "推送到消息中心",
+    "tool": "push_to_user",
+    "status": "done",
+    "detail": "已推送 4 条：【*ST亿晶：股票存在多重终止上市风；今年夭折的科技并购交易；【国投白银LOF：二级市场交易价格大；【标普500ETF华夏：二级市场价格",
+    "started_at": "2026-12-23T17:26:40",
+    "ms": 29
+   }
+  ],
+  "created_at": "2026-12-23T17:26:39",
+  "summary": "商讯 80 条（新增 67，推送 4）"
+ },
+ {
+  "id": "job_1b0376d17c",
+  "kind": "all",
+  "title": "手动更新：商讯与公文",
+  "status": "done",
+  "started_at": "2026-12-23T17:28:07",
+  "finished_at": "2026-12-23T17:28:08",
+  "duration_ms": 814,
+  "error": null,
+  "result": {
+   "news_total": 80,
+   "added": 6,
+   "pushed": 0,
+   "llm_analyzed": 0,
+   "rule_analyzed": 6,
+   "llm_error": "",
+   "first_run": false,
+   "followed": 0,
+   "notices_total": 24,
+   "notices_added": 0,
+   "notices_high": 6,
+   "notices_mid": 13,
+   "notices_low": 5
+  },
+  "steps": [
+   {
+    "name": "采集商业新闻",
+    "tool": "fetch_business_news",
+    "status": "done",
+    "detail": "抓取 80 条（新浪财经·7×24 40 条、新浪财经·滚动 40 条）",
+    "started_at": "2026-12-23T17:28:07",
+    "ms": 533
+   },
+   {
+    "name": "清洗、去重与分类",
+    "tool": "clean_and_classify",
+    "status": "done",
+    "detail": "去重后共 80 条（新增 6 条）；主要领域：产业公司 44、金融市场 20、政策监管 6",
+    "started_at": "2026-12-23T17:28:07",
+    "ms": 15
+   },
+   {
+    "name": "筛选待深度解析资讯",
+    "tool": "select_for_analysis",
+    "status": "done",
+    "detail": "规则引擎模式：共 80 条资讯，全部使用内置规则解析",
+    "started_at": "2026-12-23T17:28:07",
+    "ms": 1
+   },
+   {
+    "name": "解析商业新闻影响",
+    "tool": "analyze_news",
+    "status": "done",
+    "detail": "未配置大模型，使用内置规则引擎解析 6 条（可在大模型设置中启用深度解析）",
+    "started_at": "2026-12-23T17:28:07",
+    "ms": 11
+   },
+   {
+    "name": "重要度评估与排序",
+    "tool": "rank_and_score",
+    "status": "done",
+    "detail": "已按「关注公司 > 重要度 > 时效」排序 80 条；关注公司新增 0 条（优先推送），其他新增重要资讯（≥4）0 条",
+    "started_at": "2026-12-23T17:28:07",
+    "ms": 9
+   },
+   {
+    "name": "推送到消息中心",
+    "tool": "push_to_user",
+    "status": "done",
+    "detail": "本轮没有新的重点资讯需要推送",
+    "started_at": "2026-12-23T17:28:07",
+    "ms": 0
+   },
+   {
+    "name": "抓取校园公文通与通知",
+    "tool": "fetch_school_notices",
+    "status": "done",
+    "detail": "商学院通知公告：列表 15 条 / 新增 0 条 / 正文成功 0；教务部信息公告：列表 10 条 / 新增 1 条 / 正文成功 1",
+    "started_at": "2026-12-23T17:28:07",
+    "ms": 121
+   },
+   {
+    "name": "抽取正文与截止时间",
+    "tool": "extract_deadline",
+    "status": "done",
+    "detail": "解析正文 24 篇，识别到截止时间 7 个（未到期 2 个），最近截止：2027年01月12日 09:00",
+    "started_at": "2026-12-23T17:28:08",
+    "ms": 2
+   },
+   {
+    "name": "匹配身份与关注点",
+    "tool": "match_profile",
+    "status": "done",
+    "detail": "面向商学院的通知 10 条，提及 2026级 的 0 条；将结合关注方向（选课、考试、竞赛、奖学金）排序",
+    "started_at": "2026-12-23T17:28:08",
+    "ms": 0
+   },
+   {
+    "name": "评估重要程度",
+    "tool": "score_importance",
+    "status": "done",
+    "detail": "规则引擎评估 24 条（未配置大模型，可在大模型设置中启用深度解读）；结果：高 6 / 中 13 / 低 5",
+    "started_at": "2026-12-23T17:28:08",
+    "ms": 20
+   },
+   {
+    "name": "生成行动建议并推送",
+    "tool": "push_to_user",
+    "status": "done",
+    "detail": "本轮没有新的重点公文需要推送",
+    "started_at": "2026-12-23T17:28:08",
+    "ms": 54
+   }
+  ],
+  "created_at": "2026-12-23T17:28:07",
+  "summary": "商讯 80 条（新增 6，推送 0）；公文 24 条（新增 0，高重要 6）"
+ },
+ {
+  "id": "job_20282ddc71",
+  "kind": "all",
+  "title": "手动更新：商讯与公文",
+  "status": "done",
+  "started_at": "2026-12-23T17:29:01",
+  "finished_at": "2026-12-23T17:29:02",
+  "duration_ms": 754,
+  "error": null,
+  "result": {
+   "news_total": 80,
+   "added": 3,
+   "pushed": 0,
+   "llm_analyzed": 0,
+   "rule_analyzed": 3,
+   "llm_error": "",
+   "first_run": false,
+   "followed": 0,
+   "notices_total": 24,
+   "notices_added": 0,
+   "notices_high": 6,
+   "notices_mid": 13,
+   "notices_low": 5
+  },
+  "steps": [
+   {
+    "name": "采集商业新闻",
+    "tool": "fetch_business_news",
+    "status": "done",
+    "detail": "抓取 80 条（新浪财经·7×24 40 条、新浪财经·滚动 40 条）",
+    "started_at": "2026-12-23T17:29:01",
+    "ms": 535
+   },
+   {
+    "name": "清洗、去重与分类",
+    "tool": "clean_and_classify",
+    "status": "done",
+    "detail": "去重后共 80 条（新增 3 条）；主要领域：产业公司 45、金融市场 18、政策监管 6",
+    "started_at": "2026-12-23T17:29:01",
+    "ms": 14
+   },
+   {
+    "name": "筛选待深度解析资讯",
+    "tool": "select_for_analysis",
+    "status": "done",
+    "detail": "规则引擎模式：共 80 条资讯，全部使用内置规则解析",
+    "started_at": "2026-12-23T17:29:01",
+    "ms": 1
+   },
+   {
+    "name": "解析商业新闻影响",
+    "tool": "analyze_news",
+    "status": "done",
+    "detail": "未配置大模型，使用内置规则引擎解析 3 条（可在大模型设置中启用深度解析）",
+    "started_at": "2026-12-23T17:29:01",
+    "ms": 8
+   },
+   {
+    "name": "重要度评估与排序",
+    "tool": "rank_and_score",
+    "status": "done",
+    "detail": "已按「关注公司 > 重要度 > 时效」排序 80 条；关注公司新增 0 条（优先推送），其他新增重要资讯（≥4）0 条",
+    "started_at": "2026-12-23T17:29:01",
+    "ms": 8
+   },
+   {
+    "name": "推送到消息中心",
+    "tool": "push_to_user",
+    "status": "done",
+    "detail": "本轮没有新的重点资讯需要推送",
+    "started_at": "2026-12-23T17:29:01",
+    "ms": 0
+   },
+   {
+    "name": "抓取校园公文通与通知",
+    "tool": "fetch_school_notices",
+    "status": "done",
+    "detail": "商学院通知公告：列表 15 条 / 新增 0 条 / 正文成功 0；教务部信息公告：列表 10 条 / 新增 1 条 / 正文成功 1",
+    "started_at": "2026-12-23T17:29:01",
+    "ms": 113
+   },
+   {
+    "name": "抽取正文与截止时间",
+    "tool": "extract_deadline",
+    "status": "done",
+    "detail": "解析正文 24 篇，识别到截止时间 7 个（未到期 2 个），最近截止：2027年01月12日 09:00",
+    "started_at": "2026-12-23T17:29:01",
+    "ms": 1
+   },
+   {
+    "name": "匹配身份与关注点",
+    "tool": "match_profile",
+    "status": "done",
+    "detail": "面向商学院的通知 10 条，提及 2026级 的 0 条；将结合关注方向（选课、考试、竞赛、奖学金）排序",
+    "started_at": "2026-12-23T17:29:01",
+    "ms": 0
+   },
+   {
+    "name": "评估重要程度",
+    "tool": "score_importance",
+    "status": "done",
+    "detail": "规则引擎评估 24 条（未配置大模型，可在大模型设置中启用深度解读）；结果：高 6 / 中 13 / 低 5",
+    "started_at": "2026-12-23T17:29:01",
+    "ms": 13
+   },
+   {
+    "name": "生成行动建议并推送",
+    "tool": "push_to_user",
+    "status": "done",
+    "detail": "本轮没有新的重点公文需要推送",
+    "started_at": "2026-12-23T17:29:01",
+    "ms": 24
+   }
+  ],
+  "created_at": "2026-12-23T17:29:01",
+  "summary": "商讯 80 条（新增 3，推送 0）；公文 24 条（新增 0，高重要 6）"
+ },
+ {
+  "id": "chat_30fd0b8f38",
+  "kind": "chat",
+  "title": "对话：来一份今日新闻简报",
+  "status": "done",
+  "started_at": "2026-12-23T17:36:39",
+  "finished_at": "2026-12-23T17:36:39",
+  "duration_ms": 0,
+  "created_at": "2026-12-23T17:36:39",
+  "steps": [
+   {
+    "name": "识别用户意图",
+    "tool": "intent_router",
+    "status": "done",
+    "detail": "识别为「新闻情报」任务",
+    "ms": 0
+   },
+   {
+    "name": "检查情报时效",
+    "tool": "check_freshness",
+    "status": "done",
+    "detail": "缓存仍在有效期内，直接读取 80 条资讯",
+    "ms": 0
+   },
+   {
+    "name": "生成新闻简报",
+    "tool": "compose_digest",
+    "status": "done",
+    "detail": "汇总 5 条重点资讯及影响解析",
+    "ms": 0
+   }
+  ],
+  "result": {},
+  "error": null,
+  "summary": "为你梳理了最新 5 条重点资讯（商业财经 / 政策 / 国际局势 / 国内时政）： 1. [重大] 【*ST亿晶：股票存在多重终止上市风险】*ST亿晶公告称，截至2026年12月23日，公司股…（新浪财经·7×24）    摘要：*ST亿晶",
+  "user_input": "来一份今日新闻简报"
+ },
+ {
+  "id": "job_b7117ef704",
+  "kind": "news",
+  "title": "手动更新：新闻情报",
+  "status": "done",
+  "started_at": "2026-12-23T17:37:16",
+  "finished_at": "2026-12-23T17:37:18",
+  "duration_ms": 1631,
+  "error": null,
+  "result": {
+   "news_total": 120,
+   "added": 40,
+   "pushed": 5,
+   "llm_analyzed": 0,
+   "rule_analyzed": 40,
+   "llm_error": "",
+   "first_run": false,
+   "followed": 0
+  },
+  "steps": [
+   {
+    "name": "采集多源新闻",
+    "tool": "fetch_news_sources",
+    "status": "done",
+    "detail": "抓取 148 条（新浪财经·7×24 40 条、新浪财经·滚动 40 条、新浪国际·滚动 35 条、中国政府网·政策 8 条、中新网·时政 25 条）",
+    "started_at": "2026-12-23T17:37:16",
+    "ms": 1492
+   },
+   {
+    "name": "清洗、去重与分类",
+    "tool": "clean_and_classify",
+    "status": "done",
+    "detail": "去重后共 120 条（新增 40 条）；主要领域：产业公司 54、金融市场 25、政策监管 10",
+    "started_at": "2026-12-23T17:37:18",
+    "ms": 50
+   },
+   {
+    "name": "筛选待深度解析资讯",
+    "tool": "select_for_analysis",
+    "status": "done",
+    "detail": "规则引擎模式：共 120 条资讯，全部使用内置规则解析",
+    "started_at": "2026-12-23T17:37:18",
+    "ms": 7
+   },
+   {
+    "name": "解析新闻影响",
+    "tool": "analyze_news",
+    "status": "done",
+    "detail": "未配置大模型，使用内置规则引擎解析 40 条（可在大模型设置中启用深度解析）",
+    "started_at": "2026-12-23T17:37:18",
+    "ms": 21
+   },
+   {
+    "name": "重要度评估与排序",
+    "tool": "rank_and_score",
+    "status": "done",
+    "detail": "已按「关注公司 > 重要度 > 时效」排序 120 条；关注公司新增 0 条（优先推送），其他新增重要资讯（≥4）10 条",
+    "started_at": "2026-12-23T17:37:18",
+    "ms": 9
+   },
+   {
+    "name": "推送到消息中心",
+    "tool": "push_to_user",
+    "status": "done",
+    "detail": "已推送 5 条：【华安基金：美联储加息收尾，重视黄金；“公考第一股”闪崩跌停！“教育首富”；台艺人主持“双城论坛”遭攻击 国台办；乘组为外籍航天员编制专业词汇表 收录；国台办：敦促日方停止在台湾问题上挑衅",
+    "started_at": "2026-12-23T17:37:18",
+    "ms": 39
+   }
+  ],
+  "created_at": "2026-12-23T17:37:16",
+  "summary": "新闻 120 条（新增 40，推送 5）"
+ },
+ {
+  "id": "job_3955bd3b24",
+  "kind": "news",
+  "title": "手动更新：新闻情报",
+  "status": "done",
+  "started_at": "2026-12-23T17:38:13",
+  "finished_at": "2026-12-23T17:38:15",
+  "duration_ms": 1771,
+  "error": null,
+  "result": {
+   "news_total": 140,
+   "added": 23,
+   "pushed": 5,
+   "llm_analyzed": 0,
+   "rule_analyzed": 140,
+   "llm_error": "",
+   "first_run": false,
+   "followed": 0
+  },
+  "steps": [
+   {
+    "name": "采集多源新闻",
+    "tool": "fetch_news_sources",
+    "status": "done",
+    "detail": "抓取 148 条（新浪财经·7×24 40 条、新浪财经·滚动 40 条、新浪国际·滚动 35 条、中国政府网·政策 8 条、中新网·时政 25 条）",
+    "started_at": "2026-12-23T17:38:13",
+    "ms": 1598
+   },
+   {
+    "name": "清洗、去重与分类",
+    "tool": "clean_and_classify",
+    "status": "done",
+    "detail": "去重后共 140 条（新增 23 条）；主要领域：产业公司 54、金融市场 26、政策监管 18",
+    "started_at": "2026-12-23T17:38:14",
+    "ms": 47
+   },
+   {
+    "name": "筛选待深度解析资讯",
+    "tool": "select_for_analysis",
+    "status": "done",
+    "detail": "规则引擎模式：共 140 条资讯，全部使用内置规则解析",
+    "started_at": "2026-12-23T17:38:14",
+    "ms": 5
+   },
+   {
+    "name": "解析新闻影响",
+    "tool": "analyze_news",
+    "status": "done",
+    "detail": "未配置大模型，使用内置规则引擎解析 140 条（可在大模型设置中启用深度解析）",
+    "started_at": "2026-12-23T17:38:14",
+    "ms": 61
+   },
+   {
+    "name": "重要度评估与排序",
+    "tool": "rank_and_score",
+    "status": "done",
+    "detail": "已按「关注公司 > 重要度 > 时效」排序 140 条；关注公司新增 0 条（优先推送），其他新增重要资讯（≥4）5 条",
+    "started_at": "2026-12-23T17:38:14",
+    "ms": 9
+   },
+   {
+    "name": "推送到消息中心",
+    "tool": "push_to_user",
+    "status": "done",
+    "detail": "已推送 5 条：国务院关于《国家重要江河（太湖）流域；国务院关于河北等9省区市国家级自然保；生产安全事故隐患排查治理条例；中共中央办公厅 国务院办公厅关于深入；基金会管理条例",
+    "started_at": "2026-12-23T17:38:14",
+    "ms": 39
+   }
+  ],
+  "created_at": "2026-12-23T17:38:13",
+  "summary": "新闻 140 条（新增 23，推送 5）"
+ },
+ {
+  "id": "job_0e25ce644a",
+  "kind": "news",
+  "title": "手动更新：新闻情报",
+  "status": "done",
+  "started_at": "2026-12-23T17:38:58",
+  "finished_at": "2026-12-23T17:39:00",
+  "duration_ms": 1643,
+  "error": null,
+  "result": {
+   "news_total": 140,
+   "added": 140,
+   "pushed": 0,
+   "llm_analyzed": 0,
+   "rule_analyzed": 140,
+   "llm_error": "",
+   "first_run": true,
+   "followed": 0
+  },
+  "steps": [
+   {
+    "name": "采集多源新闻",
+    "tool": "fetch_news_sources",
+    "status": "done",
+    "detail": "抓取 148 条（新浪财经·7×24 40 条、新浪财经·滚动 40 条、新浪国际·滚动 35 条、中国政府网·政策 8 条、中新网·时政 25 条）",
+    "started_at": "2026-12-23T17:38:58",
+    "ms": 1457
+   },
+   {
+    "name": "清洗、去重与分类",
+    "tool": "clean_and_classify",
+    "status": "done",
+    "detail": "去重后共 140 条（新增 140 条）；主要领域：产业公司 49、综合 21、政策监管 19",
+    "started_at": "2026-12-23T17:39:00",
+    "ms": 54
+   },
+   {
+    "name": "筛选待深度解析资讯",
+    "tool": "select_for_analysis",
+    "status": "done",
+    "detail": "规则引擎模式：共 140 条资讯，全部使用内置规则解析",
+    "started_at": "2026-12-23T17:39:00",
+    "ms": 27
+   },
+   {
+    "name": "解析新闻影响",
+    "tool": "analyze_news",
+    "status": "done",
+    "detail": "未配置大模型，使用内置规则引擎解析 140 条（可在大模型设置中启用深度解析）",
+    "started_at": "2026-12-23T17:39:00",
+    "ms": 61
+   },
+   {
+    "name": "重要度评估与排序",
+    "tool": "rank_and_score",
+    "status": "done",
+    "detail": "已按「关注公司 > 重要度 > 时效」排序 140 条；首次订阅，优先推送关注公司资讯与最重要资讯（共 3 条）",
+    "started_at": "2026-12-23T17:39:00",
+    "ms": 10
+   },
+   {
+    "name": "推送到消息中心",
+    "tool": "push_to_user",
+    "status": "done",
+    "detail": "本轮没有新的重点资讯需要推送",
+    "started_at": "2026-12-23T17:39:00",
+    "ms": 22
+   }
+  ],
+  "created_at": "2026-12-23T17:38:58",
+  "summary": "新闻 140 条（新增 140，推送 0）"
+ },
+ {
+  "id": "job_ff6243906e",
+  "kind": "news",
+  "title": "手动更新：新闻情报",
+  "status": "done",
+  "started_at": "2026-12-23T17:40:39",
+  "finished_at": "2026-12-23T17:40:41",
+  "duration_ms": 1561,
+  "error": null,
+  "result": {
+   "news_total": 140,
+   "added": 5,
+   "pushed": 0,
+   "llm_analyzed": 0,
+   "rule_analyzed": 140,
+   "llm_error": "",
+   "first_run": false,
+   "followed": 0
+  },
+  "steps": [
+   {
+    "name": "采集多源新闻",
+    "tool": "fetch_news_sources",
+    "status": "done",
+    "detail": "抓取 148 条（新浪财经·7×24 40 条、新浪财经·滚动 40 条、新浪国际·滚动 35 条、中国政府网·政策 8 条、中新网·时政 25 条）",
+    "started_at": "2026-12-23T17:40:39",
+    "ms": 1433
+   },
+   {
+    "name": "清洗、去重与分类",
+    "tool": "clean_and_classify",
+    "status": "done",
+    "detail": "去重后共 140 条（新增 5 条）；主要领域：产业公司 51、综合 20、政策监管 19",
+    "started_at": "2026-12-23T17:40:41",
+    "ms": 36
+   },
+   {
+    "name": "筛选待深度解析资讯",
+    "tool": "select_for_analysis",
+    "status": "done",
+    "detail": "规则引擎模式：共 140 条资讯，全部使用内置规则解析",
+    "started_at": "2026-12-23T17:40:41",
+    "ms": 2
+   },
+   {
+    "name": "解析新闻影响",
+    "tool": "analyze_news",
+    "status": "done",
+    "detail": "未配置大模型，使用内置规则引擎解析 140 条（可在大模型设置中启用深度解析）",
+    "started_at": "2026-12-23T17:40:41",
+    "ms": 66
+   },
+   {
+    "name": "重要度评估与排序",
+    "tool": "rank_and_score",
+    "status": "done",
+    "detail": "已按「关注公司 > 重要度 > 时效」排序 140 条；关注公司新增 0 条（优先推送），其他新增重要资讯（≥4）0 条",
+    "started_at": "2026-12-23T17:40:41",
+    "ms": 12
+   },
+   {
+    "name": "推送到消息中心",
+    "tool": "push_to_user",
+    "status": "done",
+    "detail": "本轮没有新的重点资讯需要推送",
+    "started_at": "2026-12-23T17:40:41",
+    "ms": 0
+   }
+  ],
+  "created_at": "2026-12-23T17:40:39",
+  "summary": "新闻 140 条（新增 5，推送 0）"
+ },
+ {
+  "id": "job_134e06a6e5",
+  "kind": "notices",
+  "title": "手动更新：校园公文",
+  "status": "done",
+  "started_at": "2026-12-23T17:45:09",
+  "finished_at": "2026-12-23T17:45:09",
+  "duration_ms": 169,
+  "error": null,
+  "result": {
+   "notices_total": 24,
+   "notices_added": 0,
+   "notices_high": 6,
+   "notices_mid": 13,
+   "notices_low": 5,
+   "pushed": 0,
+   "llm_analyzed": 0,
+   "llm_error": "",
+   "first_run": false
+  },
+  "steps": [
+   {
+    "name": "抓取校园公文通与通知",
+    "tool": "fetch_school_notices",
+    "status": "done",
+    "detail": "商学院通知公告：列表 15 条 / 新增 0 条 / 正文成功 0；教务部信息公告：列表 10 条 / 新增 1 条 / 正文成功 1",
+    "started_at": "2026-12-23T17:45:09",
+    "ms": 104
+   },
+   {
+    "name": "抽取正文与截止时间",
+    "tool": "extract_deadline",
+    "status": "done",
+    "detail": "解析正文 24 篇，识别到截止时间 7 个（未到期 2 个），最近截止：2027年01月12日 09:00",
+    "started_at": "2026-12-23T17:45:09",
+    "ms": 1
+   },
+   {
+    "name": "匹配身份与关注点",
+    "tool": "match_profile",
+    "status": "done",
+    "detail": "面向商学院的通知 10 条，提及 2026级 的 0 条；将结合关注方向（选课、考试、竞赛、奖学金）排序",
+    "started_at": "2026-12-23T17:45:09",
+    "ms": 0
+   },
+   {
+    "name": "评估重要程度",
+    "tool": "score_importance",
+    "status": "done",
+    "detail": "规则引擎评估 24 条（未配置大模型，可在大模型设置中启用深度解读）；结果：高 6 / 中 13 / 低 5",
+    "started_at": "2026-12-23T17:45:09",
+    "ms": 16
+   },
+   {
+    "name": "生成行动建议并推送",
+    "tool": "push_to_user",
+    "status": "done",
+    "detail": "本轮没有新的重点公文需要推送",
+    "started_at": "2026-12-23T17:45:09",
+    "ms": 28
+   }
+  ],
+  "created_at": "2026-12-23T17:45:09",
+  "summary": "公文 24 条（新增 0，高重要 6）"
+ },
+ {
+  "id": "job_5e054fbc00",
+  "kind": "all",
+  "title": "手动更新：商讯与公文",
+  "status": "done",
+  "started_at": "2026-12-23T17:47:20",
+  "finished_at": "2026-12-23T17:47:22",
+  "duration_ms": 2096,
+  "error": null,
+  "result": {
+   "news_total": 140,
+   "added": 23,
+   "pushed": 0,
+   "llm_analyzed": 0,
+   "rule_analyzed": 140,
+   "llm_error": "",
+   "first_run": false,
+   "followed": 0,
+   "notices_total": 24,
+   "notices_added": 0,
+   "notices_high": 6,
+   "notices_mid": 13,
+   "notices_low": 5
+  },
+  "steps": [
+   {
+    "name": "采集多源新闻",
+    "tool": "fetch_news_sources",
+    "status": "done",
+    "detail": "抓取 148 条（新浪财经·7×24 40 条、新浪财经·滚动 40 条、新浪国际·滚动 35 条、中国政府网·政策 8 条、中新网·时政 25 条）",
+    "started_at": "2026-12-23T17:47:20",
+    "ms": 1737
+   },
+   {
+    "name": "清洗、去重与分类",
+    "tool": "clean_and_classify",
+    "status": "done",
+    "detail": "去重后共 140 条（新增 23 条）；主要领域：产业公司 59、国际经贸 22、金融市场 17",
+    "started_at": "2026-12-23T17:47:22",
+    "ms": 38
+   },
+   {
+    "name": "筛选待深度解析资讯",
+    "tool": "select_for_analysis",
+    "status": "done",
+    "detail": "规则引擎模式：共 140 条资讯，全部使用内置规则解析",
+    "started_at": "2026-12-23T17:47:22",
+    "ms": 6
+   },
+   {
+    "name": "解析新闻影响",
+    "tool": "analyze_news",
+    "status": "done",
+    "detail": "未配置大模型，使用内置规则引擎解析 140 条（可在大模型设置中启用深度解析）",
+    "started_at": "2026-12-23T17:47:22",
+    "ms": 57
+   },
+   {
+    "name": "重要度评估与排序",
+    "tool": "rank_and_score",
+    "status": "done",
+    "detail": "已按「关注公司 > 重要度 > 时效」排序 140 条；关注公司新增 0 条（优先推送），其他新增重要资讯（≥4）4 条",
+    "started_at": "2026-12-23T17:47:22",
+    "ms": 8
+   },
+   {
+    "name": "推送到消息中心",
+    "tool": "push_to_user",
+    "status": "done",
+    "detail": "已推送 4 条：【荷兰法院驳回捷豹路虎针对比亚迪的版；【机构：本周多晶硅盘面区间震荡 现货；欧洲央行的Simkus称可能不得不进；【安记食品：公司目前生产经营情况正常",
+    "started_at": "2026-12-23T17:47:22",
+    "ms": 33
+   },
+   {
+    "name": "抓取校园公文通与通知",
+    "tool": "fetch_school_notices",
+    "status": "done",
+    "detail": "商学院通知公告：列表 15 条 / 新增 0 条 / 正文成功 0；教务部信息公告：列表 10 条 / 新增 1 条 / 正文成功 1",
+    "started_at": "2026-12-23T17:47:22",
+    "ms": 136
+   },
+   {
+    "name": "抽取正文与截止时间",
+    "tool": "extract_deadline",
+    "status": "done",
+    "detail": "解析正文 24 篇，识别到截止时间 7 个（未到期 2 个），最近截止：2027年01月12日 09:00",
+    "started_at": "2026-12-23T17:47:22",
+    "ms": 1
+   },
+   {
+    "name": "匹配身份与关注点",
+    "tool": "match_profile",
+    "status": "done",
+    "detail": "面向商学院的通知 10 条，提及 2026级 的 0 条；将结合关注方向（选课、考试、竞赛、奖学金）排序",
+    "started_at": "2026-12-23T17:47:22",
+    "ms": 0
+   },
+   {
+    "name": "评估重要程度",
+    "tool": "score_importance",
+    "status": "done",
+    "detail": "规则引擎评估 24 条（未配置大模型，可在大模型设置中启用深度解读）；结果：高 6 / 中 13 / 低 5",
+    "started_at": "2026-12-23T17:47:22",
+    "ms": 16
+   },
+   {
+    "name": "生成行动建议并推送",
+    "tool": "push_to_user",
+    "status": "done",
+    "detail": "本轮没有新的重点公文需要推送",
+    "started_at": "2026-12-23T17:47:22",
+    "ms": 30
+   }
+  ],
+  "created_at": "2026-12-23T17:47:20",
+  "summary": "新闻 140 条（新增 23，推送 0）；公文 24 条（新增 0，高重要 6）"
+ },
+ {
+  "id": "job_33872a4bc7",
+  "kind": "all",
+  "title": "手动更新：商讯与公文",
+  "status": "done",
+  "started_at": "2026-12-23T17:51:17",
+  "finished_at": "2026-12-23T17:51:19",
+  "duration_ms": 2106,
+  "error": null,
+  "result": {
+   "news_total": 140,
+   "added": 11,
+   "pushed": 0,
+   "llm_analyzed": 0,
+   "rule_analyzed": 140,
+   "llm_error": "",
+   "first_run": false,
+   "followed": 3,
+   "notices_total": 24,
+   "notices_added": 0,
+   "notices_high": 6,
+   "notices_mid": 13,
+   "notices_low": 5
+  },
+  "steps": [
+   {
+    "name": "采集多源新闻",
+    "tool": "fetch_news_sources",
+    "status": "done",
+    "detail": "抓取 148 条（新浪财经·7×24 40 条、新浪财经·滚动 40 条、新浪国际·滚动 35 条、中国政府网·政策 8 条、中新网·时政 25 条）",
+    "started_at": "2026-12-23T17:51:17",
+    "ms": 1560
+   },
+   {
+    "name": "清洗、去重与分类",
+    "tool": "clean_and_classify",
+    "status": "done",
+    "detail": "去重后共 140 条（新增 11 条）；主要领域：产业公司 58、国际经贸 22、金融市场 20",
+    "started_at": "2026-12-23T17:51:18",
+    "ms": 70
+   },
+   {
+    "name": "筛选待深度解析资讯",
+    "tool": "select_for_analysis",
+    "status": "done",
+    "detail": "规则引擎模式：共 140 条资讯，全部使用内置规则解析",
+    "started_at": "2026-12-23T17:51:18",
+    "ms": 3
+   },
+   {
+    "name": "解析新闻影响",
+    "tool": "analyze_news",
+    "status": "done",
+    "detail": "未配置大模型，使用内置规则引擎解析 140 条（可在大模型设置中启用深度解析）",
+    "started_at": "2026-12-23T17:51:18",
+    "ms": 122
+   },
+   {
+    "name": "重要度评估与排序",
+    "tool": "rank_and_score",
+    "status": "done",
+    "detail": "已按「关注公司 > 重要度 > 时效」排序 140 条；关注公司新增 0 条（优先推送），其他新增重要资讯（≥4）1 条；当前关注公司命中 3 条",
+    "started_at": "2026-12-23T17:51:18",
+    "ms": 17
+   },
+   {
+    "name": "推送到消息中心",
+    "tool": "push_to_user",
+    "status": "done",
+    "detail": "已推送 1 条：【国泰海通证券北京安贞门证券营业部买",
+    "started_at": "2026-12-23T17:51:18",
+    "ms": 7
+   },
+   {
+    "name": "抓取校园公文通与通知",
+    "tool": "fetch_school_notices",
+    "status": "done",
+    "detail": "商学院通知公告：列表 15 条 / 新增 0 条 / 正文成功 0；教务部信息公告：列表 10 条 / 新增 1 条 / 正文成功 1",
+    "started_at": "2026-12-23T17:51:19",
+    "ms": 138
+   },
+   {
+    "name": "抽取正文与截止时间",
+    "tool": "extract_deadline",
+    "status": "done",
+    "detail": "解析正文 24 篇，识别到截止时间 7 个（未到期 2 个），最近截止：2027年01月12日 09:00",
+    "started_at": "2026-12-23T17:51:19",
+    "ms": 2
+   },
+   {
+    "name": "匹配身份与关注点",
+    "tool": "match_profile",
+    "status": "done",
+    "detail": "面向商学院的通知 10 条，提及 2026级 的 0 条；将结合关注方向（选课、考试、竞赛、奖学金）排序",
+    "started_at": "2026-12-23T17:51:19",
+    "ms": 0
+   },
+   {
+    "name": "评估重要程度",
+    "tool": "score_importance",
+    "status": "done",
+    "detail": "规则引擎评估 24 条（未配置大模型，可在大模型设置中启用深度解读）；结果：高 6 / 中 13 / 低 5",
+    "started_at": "2026-12-23T17:51:19",
+    "ms": 18
+   },
+   {
+    "name": "生成行动建议并推送",
+    "tool": "push_to_user",
+    "status": "done",
+    "detail": "本轮没有新的重点公文需要推送",
+    "started_at": "2026-12-23T17:51:19",
+    "ms": 106
+   }
+  ],
+  "created_at": "2026-12-23T17:51:17",
+  "summary": "新闻 140 条（新增 11，推送 0）；公文 24 条（新增 0，高重要 6）"
+ },
+ {
+  "id": "job_f195db8b84",
+  "kind": "news",
+  "title": "手动更新：新闻情报",
+  "status": "done",
+  "started_at": "2026-12-23T18:05:27",
+  "finished_at": "2026-12-23T18:05:29",
+  "duration_ms": 1691,
+  "error": null,
+  "result": {
+   "news_total": 140,
+   "added": 42,
+   "pushed": 0,
+   "llm_analyzed": 0,
+   "rule_analyzed": 140,
+   "llm_error": "",
+   "first_run": false,
+   "followed": 3
+  },
+  "steps": [
+   {
+    "name": "采集多源新闻",
+    "tool": "fetch_news_sources",
+    "status": "done",
+    "detail": "抓取 148 条（新浪财经·7×24 40 条、新浪财经·滚动 40 条、新浪国际·滚动 35 条、中国政府网·政策 8 条、中新网·时政 25 条）",
+    "started_at": "2026-12-23T18:05:27",
+    "ms": 1556
+   },
+   {
+    "name": "清洗、去重与分类",
+    "tool": "clean_and_classify",
+    "status": "done",
+    "detail": "去重后共 140 条（新增 42 条）；主要领域：产业公司 50、国际经贸 22、金融市场 21",
+    "started_at": "2026-12-23T18:05:29",
+    "ms": 53
+   },
+   {
+    "name": "筛选待深度解析资讯",
+    "tool": "select_for_analysis",
+    "status": "done",
+    "detail": "规则引擎模式：共 140 条资讯，全部使用内置规则解析",
+    "started_at": "2026-12-23T18:05:29",
+    "ms": 6
+   },
+   {
+    "name": "解析新闻影响",
+    "tool": "analyze_news",
+    "status": "done",
+    "detail": "未配置大模型，使用内置规则引擎解析 140 条（可在大模型设置中启用深度解析）",
+    "started_at": "2026-12-23T18:05:29",
+    "ms": 54
+   },
+   {
+    "name": "重要度评估与排序",
+    "tool": "rank_and_score",
+    "status": "done",
+    "detail": "已按「关注公司 > 重要度 > 时效」排序 140 条；关注公司新增 0 条（优先推送），其他新增重要资讯（≥4）0 条；当前关注公司命中 3 条",
+    "started_at": "2026-12-23T18:05:29",
+    "ms": 8
+   },
+   {
+    "name": "推送到消息中心",
+    "tool": "push_to_user",
+    "status": "done",
+    "detail": "本轮没有新的重点资讯需要推送",
+    "started_at": "2026-12-23T18:05:29",
+    "ms": 0
+   }
+  ],
+  "created_at": "2026-12-23T18:05:27",
+  "summary": "新闻 140 条（新增 42，推送 0）"
+ },
+ {
+  "id": "job_54a1bf2a74",
+  "kind": "all",
+  "title": "手动更新：商讯与公文",
+  "status": "done",
+  "started_at": "2026-12-23T18:12:56",
+  "finished_at": "2026-12-23T18:12:57",
+  "duration_ms": 1875,
+  "error": null,
+  "result": {
+   "news_total": 140,
+   "added": 13,
+   "pushed": 0,
+   "llm_analyzed": 0,
+   "rule_analyzed": 140,
+   "llm_error": "",
+   "first_run": false,
+   "followed": 0,
+   "notices_total": 24,
+   "notices_added": 0,
+   "notices_high": 6,
+   "notices_mid": 13,
+   "notices_low": 5
+  },
+  "steps": [
+   {
+    "name": "采集多源新闻",
+    "tool": "fetch_news_sources",
+    "status": "done",
+    "detail": "抓取 148 条（新浪财经·7×24 40 条、新浪财经·滚动 40 条、新浪国际·滚动 35 条、中国政府网·政策 8 条、中新网·时政 25 条）",
+    "started_at": "2026-12-23T18:12:56",
+    "ms": 1565
+   },
+   {
+    "name": "清洗、去重与分类",
+    "tool": "clean_and_classify",
+    "status": "done",
+    "detail": "去重后共 140 条（新增 13 条）；主要领域：产业公司 55、金融市场 20、国际经贸 20",
+    "started_at": "2026-12-23T18:12:57",
+    "ms": 55
+   },
+   {
+    "name": "筛选待深度解析资讯",
+    "tool": "select_for_analysis",
+    "status": "done",
+    "detail": "规则引擎模式：共 140 条资讯，全部使用内置规则解析",
+    "started_at": "2026-12-23T18:12:57",
+    "ms": 2
+   },
+   {
+    "name": "解析新闻影响",
+    "tool": "analyze_news",
+    "status": "done",
+    "detail": "未配置大模型，使用内置规则引擎解析 140 条（可在大模型设置中启用深度解析）",
+    "started_at": "2026-12-23T18:12:57",
+    "ms": 60
+   },
+   {
+    "name": "重要度评估与排序",
+    "tool": "rank_and_score",
+    "status": "done",
+    "detail": "已按「关注公司 > 重要度 > 时效」排序 140 条；关注公司新增 0 条（优先推送），其他新增重要资讯（≥4）1 条",
+    "started_at": "2026-12-23T18:12:57",
+    "ms": 10
+   },
+   {
+    "name": "推送到消息中心",
+    "tool": "push_to_user",
+    "status": "done",
+    "detail": "已推送 1 条：【财政部重庆监管局：三向发力 久久为",
+    "started_at": "2026-12-23T18:12:57",
+    "ms": 4
+   },
+   {
+    "name": "抓取校园公文通与通知",
+    "tool": "fetch_school_notices",
+    "status": "done",
+    "detail": "商学院通知公告：列表 15 条 / 新增 0 条 / 正文成功 0；教务部信息公告：列表 10 条 / 新增 1 条 / 正文成功 1",
+    "started_at": "2026-12-23T18:12:57",
+    "ms": 108
+   },
+   {
+    "name": "抽取正文与截止时间",
+    "tool": "extract_deadline",
+    "status": "done",
+    "detail": "解析正文 24 篇，识别到截止时间 7 个（未到期 2 个），最近截止：2027年01月12日 09:00",
+    "started_at": "2026-12-23T18:12:57",
+    "ms": 1
+   },
+   {
+    "name": "匹配身份与关注点",
+    "tool": "match_profile",
+    "status": "done",
+    "detail": "面向商学院的通知 10 条，提及 2026级 的 0 条；将结合关注方向（选课、考试、竞赛、奖学金）排序",
+    "started_at": "2026-12-23T18:12:57",
+    "ms": 0
+   },
+   {
+    "name": "评估重要程度",
+    "tool": "score_importance",
+    "status": "done",
+    "detail": "规则引擎评估 24 条（未配置大模型，可在大模型设置中启用深度解读）；结果：高 6 / 中 13 / 低 5",
+    "started_at": "2026-12-23T18:12:57",
+    "ms": 12
+   },
+   {
+    "name": "生成行动建议并推送",
+    "tool": "push_to_user",
+    "status": "done",
+    "detail": "本轮没有新的重点公文需要推送",
+    "started_at": "2026-12-23T18:12:57",
+    "ms": 27
+   }
+  ],
+  "created_at": "2026-12-23T18:12:56",
+  "summary": "新闻 140 条（新增 13，推送 0）；公文 24 条（新增 0，高重要 6）"
+ },
+ {
+  "id": "job_b786f556de",
+  "kind": "news",
+  "title": "手动更新：新闻情报",
+  "status": "done",
+  "started_at": "2026-12-23T18:25:09",
+  "finished_at": "2026-12-23T18:25:21",
+  "duration_ms": 11540,
+  "error": null,
+  "result": {
+   "news_total": 140,
+   "added": 29,
+   "pushed": 2,
+   "llm_analyzed": 12,
+   "rule_analyzed": 128,
+   "llm_error": "",
+   "first_run": false,
+   "followed": 0
+  },
+  "steps": [
+   {
+    "name": "采集多源新闻",
+    "tool": "fetch_news_sources",
+    "status": "done",
+    "detail": "抓取 148 条（新浪财经·7×24 40 条、新浪财经·滚动 40 条、新浪国际·滚动 35 条、中国政府网·政策 8 条、中新网·时政 25 条）",
+    "started_at": "2026-12-23T18:25:09",
+    "ms": 1685
+   },
+   {
+    "name": "清洗、去重与分类",
+    "tool": "clean_and_classify",
+    "status": "done",
+    "detail": "去重后共 140 条（新增 29 条）；主要领域：产业公司 58、宏观经济 18、国际经贸 18",
+    "started_at": "2026-12-23T18:25:11",
+    "ms": 73
+   },
+   {
+    "name": "筛选待深度解析资讯",
+    "tool": "select_for_analysis",
+    "status": "done",
+    "detail": "按关注领域与时效选出 12 条未由大模型解析的资讯，准备深度解析",
+    "started_at": "2026-12-23T18:25:11",
+    "ms": 27
+   },
+   {
+    "name": "解析新闻影响",
+    "tool": "analyze_news",
+    "status": "done",
+    "detail": "大模型解析 12 条，规则引擎解析 128 条",
+    "started_at": "2026-12-23T18:25:11",
+    "ms": 9723
+   },
+   {
+    "name": "重要度评估与排序",
+    "tool": "rank_and_score",
+    "status": "done",
+    "detail": "已按「关注公司 > 重要度 > 时效」排序 140 条；关注公司新增 0 条（优先推送），其他新增重要资讯（≥4）2 条",
+    "started_at": "2026-12-23T18:25:21",
+    "ms": 9
+   },
+   {
+    "name": "推送到消息中心",
+    "tool": "push_to_user",
+    "status": "done",
+    "detail": "已推送 2 条：财政部发布《关于加快推进会计数智化工；【日本政府2027财年预算规模将再创",
+    "started_at": "2026-12-23T18:25:21",
+    "ms": 11
+   }
+  ],
+  "created_at": "2026-12-23T18:25:09",
+  "summary": "新闻 140 条（新增 29，推送 2）"
+ },
+ {
+  "id": "job_5efe737004",
+  "kind": "all",
+  "title": "手动更新：商讯与公文",
+  "status": "done",
+  "started_at": "2026-12-23T18:29:24",
+  "finished_at": "2026-12-23T18:29:42",
+  "duration_ms": 17290,
+  "error": null,
+  "result": {
+   "news_total": 140,
+   "added": 20,
+   "pushed": 0,
+   "llm_analyzed": 6,
+   "rule_analyzed": 117,
+   "llm_error": "",
+   "first_run": false,
+   "followed": 0,
+   "notices_total": 24,
+   "notices_added": 0,
+   "notices_high": 6,
+   "notices_mid": 13,
+   "notices_low": 5
+  },
+  "steps": [
+   {
+    "name": "采集多源新闻",
+    "tool": "fetch_news_sources",
+    "status": "done",
+    "detail": "抓取 148 条（新浪财经·7×24 40 条、新浪财经·滚动 40 条、新浪国际·滚动 35 条、中国政府网·政策 8 条、中新网·时政 25 条）",
+    "started_at": "2026-12-23T18:29:24",
+    "ms": 1439
+   },
+   {
+    "name": "清洗、去重与分类",
+    "tool": "clean_and_classify",
+    "status": "done",
+    "detail": "去重后共 140 条（新增 20 条）；主要领域：产业公司 60、宏观经济 20、国际经贸 16",
+    "started_at": "2026-12-23T18:29:26",
+    "ms": 58
+   },
+   {
+    "name": "筛选待深度解析资讯",
+    "tool": "select_for_analysis",
+    "status": "done",
+    "detail": "按关注领域与时效选出 12 条未由大模型解析的资讯，准备深度解析",
+    "started_at": "2026-12-23T18:29:26",
+    "ms": 24
+   },
+   {
+    "name": "解析新闻影响",
+    "tool": "analyze_news",
+    "status": "done",
+    "detail": "大模型解析 12 条，规则引擎解析 117 条",
+    "started_at": "2026-12-23T18:29:26",
+    "ms": 9656
+   },
+   {
+    "name": "重要度评估与排序",
+    "tool": "rank_and_score",
+    "status": "done",
+    "detail": "已按「关注公司 > 重要度 > 时效」排序 140 条；关注公司新增 0 条（优先推送），其他新增重要资讯（≥4）0 条",
+    "started_at": "2026-12-23T18:29:35",
+    "ms": 9
+   },
+   {
+    "name": "推送到消息中心",
+    "tool": "push_to_user",
+    "status": "done",
+    "detail": "本轮没有新的重点资讯需要推送",
+    "started_at": "2026-12-23T18:29:35",
+    "ms": 0
+   },
+   {
+    "name": "抓取校园公文通与通知",
+    "tool": "fetch_school_notices",
+    "status": "done",
+    "detail": "商学院通知公告：列表 15 条 / 新增 0 条 / 正文成功 0；教务部信息公告：列表 10 条 / 新增 1 条 / 正文成功 1",
+    "started_at": "2026-12-23T18:29:35",
+    "ms": 107
+   },
+   {
+    "name": "抽取正文与截止时间",
+    "tool": "extract_deadline",
+    "status": "done",
+    "detail": "解析正文 24 篇，识别到截止时间 7 个（未到期 2 个），最近截止：2027年01月12日 09:00",
+    "started_at": "2026-12-23T18:29:36",
+    "ms": 1
+   },
+   {
+    "name": "匹配身份与关注点",
+    "tool": "match_profile",
+    "status": "done",
+    "detail": "面向商学院的通知 10 条，提及 2026级 的 0 条；将结合关注方向（选课、考试、竞赛、奖学金）排序",
+    "started_at": "2026-12-23T18:29:36",
+    "ms": 0
+   },
+   {
+    "name": "评估重要程度",
+    "tool": "score_importance",
+    "status": "done",
+    "detail": "大模型解读 6 条，规则引擎评估 18 条；结果：高 6 / 中 13 / 低 5",
+    "started_at": "2026-12-23T18:29:36",
+    "ms": 5950
+   },
+   {
+    "name": "生成行动建议并推送",
+    "tool": "push_to_user",
+    "status": "done",
+    "detail": "本轮没有新的重点公文需要推送",
+    "started_at": "2026-12-23T18:29:42",
+    "ms": 19
+   }
+  ],
+  "created_at": "2026-12-23T18:29:24",
+  "summary": "新闻 140 条（新增 20，推送 0）；公文 24 条（新增 0，高重要 6）"
+ }
+]
