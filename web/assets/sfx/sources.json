@@ -1,0 +1,317 @@
+[
+ {
+  "file": "n01.mp3",
+  "label": "1、摔东西",
+  "start": 0.07,
+  "end": 0.92,
+  "seconds": 0.85,
+  "bytes": 7357,
+  "gain": -1.1
+ },
+ {
+  "file": "n02.mp3",
+  "label": "2、冰冰冰",
+  "start": 1.87,
+  "end": 2.67,
+  "seconds": 0.8,
+  "bytes": 6939,
+  "gain": -1.5
+ },
+ {
+  "file": "n03.mp3",
+  "label": "3、MC洞穴音效",
+  "start": 2.89,
+  "end": 3.79,
+  "seconds": 0.9,
+  "bytes": 7775,
+  "gain": 8.0
+ },
+ {
+  "file": "n04.mp3",
+  "label": "4、枪",
+  "start": 6.53,
+  "end": 7.33,
+  "seconds": 0.8,
+  "bytes": 6939,
+  "gain": -1.5
+ },
+ {
+  "file": "n05.mp3",
+  "label": "5、经验",
+  "start": 8.33,
+  "end": 8.83,
+  "seconds": 0.5,
+  "bytes": 4640,
+  "gain": 3.0
+ },
+ {
+  "file": "n06.mp3",
+  "label": "6、咚",
+  "start": 10.0,
+  "end": 10.6,
+  "seconds": 0.6,
+  "bytes": 5267,
+  "gain": -1.5
+ },
+ {
+  "file": "n07.mp3",
+  "label": "7、湿屁",
+  "start": 12.31,
+  "end": 13.11,
+  "seconds": 0.8,
+  "bytes": 6939,
+  "gain": -1.5
+ },
+ {
+  "file": "n08.mp3",
+  "label": "8、受击音效",
+  "start": 13.72,
+  "end": 14.32,
+  "seconds": 0.6,
+  "bytes": 5267,
+  "gain": 2.3
+ },
+ {
+  "file": "n09.mp3",
+  "label": "9、ohohohoh",
+  "start": 15.1,
+  "end": 16.05,
+  "seconds": 0.95,
+  "bytes": 8193,
+  "gain": -1.5
+ },
+ {
+  "file": "n10.mp3",
+  "label": "10、喝东西",
+  "start": 19.16,
+  "end": 19.41,
+  "seconds": 0.25,
+  "bytes": 2550,
+  "gain": 8.0
+ },
+ {
+  "file": "n11.mp3",
+  "label": "11、爆炸",
+  "start": 19.65,
+  "end": 20.55,
+  "seconds": 0.9,
+  "bytes": 7775,
+  "gain": 0.2
+ },
+ {
+  "file": "n12.mp3",
+  "label": "12、爆炸2",
+  "start": 22.88,
+  "end": 23.78,
+  "seconds": 0.9,
+  "bytes": 7775,
+  "gain": -1.5
+ },
+ {
+  "file": "n13.mp3",
+  "label": "13、僵尸",
+  "start": 24.51,
+  "end": 25.31,
+  "seconds": 0.8,
+  "bytes": 6939,
+  "gain": 5.8
+ },
+ {
+  "file": "n14.mp3",
+  "label": "14、PVZ胜利音效",
+  "start": 26.28,
+  "end": 27.28,
+  "seconds": 1.0,
+  "bytes": 8611,
+  "gain": 4.0
+ },
+ {
+  "file": "n15.mp3",
+  "label": "15、玛丽奥死亡音效",
+  "start": 30.99,
+  "end": 31.99,
+  "seconds": 1.0,
+  "bytes": 8611,
+  "gain": -1.5
+ },
+ {
+  "file": "n16.mp3",
+  "label": "16、吃东西",
+  "start": 33.09,
+  "end": 33.34,
+  "seconds": 0.25,
+  "bytes": 2550,
+  "gain": 8.0
+ },
+ {
+  "file": "n17.mp3",
+  "label": "17、开门",
+  "start": 33.59,
+  "end": 33.84,
+  "seconds": 0.25,
+  "bytes": 2550,
+  "gain": 4.6
+ },
+ {
+  "file": "n18.mp3",
+  "label": "18、附魔",
+  "start": 34.44,
+  "end": 35.19,
+  "seconds": 0.75,
+  "bytes": 6521,
+  "gain": -0.3
+ },
+ {
+  "file": "n19.mp3",
+  "label": "19、跑",
+  "start": 36.08,
+  "end": 36.78,
+  "seconds": 0.7,
+  "bytes": 6103,
+  "gain": 5.1
+ },
+ {
+  "file": "n20.mp3",
+  "label": "20、海豚",
+  "start": 39.23,
+  "end": 40.03,
+  "seconds": 0.8,
+  "bytes": 6939,
+  "gain": 0.4
+ },
+ {
+  "file": "n21.mp3",
+  "label": "21、受伤",
+  "start": 41.9,
+  "end": 42.22,
+  "seconds": 0.32,
+  "bytes": 3177,
+  "gain": 6.9
+ },
+ {
+  "file": "n22.mp3",
+  "label": "22、巨人僵尸死亡",
+  "start": 42.49,
+  "end": 43.49,
+  "seconds": 1.0,
+  "bytes": 8611,
+  "gain": 2.3
+ },
+ {
+  "file": "n23.mp3",
+  "label": "23、歪比巴布",
+  "start": 45.91,
+  "end": 46.57,
+  "seconds": 0.66,
+  "bytes": 5894,
+  "gain": 5.0
+ },
+ {
+  "file": "n24.mp3",
+  "label": "24、掉血",
+  "start": 47.27,
+  "end": 47.52,
+  "seconds": 0.25,
+  "bytes": 2550,
+  "gain": 1.1
+ },
+ {
+  "file": "n25.mp3",
+  "label": "25、吃东西2",
+  "start": 47.88,
+  "end": 48.2,
+  "seconds": 0.32,
+  "bytes": 3177,
+  "gain": -1.2
+ },
+ {
+  "file": "n26.mp3",
+  "label": "26、拍照",
+  "start": 48.7,
+  "end": 49.06,
+  "seconds": 0.36,
+  "bytes": 3386,
+  "gain": 2.6
+ },
+ {
+  "file": "n27.mp3",
+  "label": "27、打字",
+  "start": 50.64,
+  "end": 51.44,
+  "seconds": 0.8,
+  "bytes": 6939,
+  "gain": 1.7
+ },
+ {
+  "file": "n28.mp3",
+  "label": "28、打呼噜",
+  "start": 52.41,
+  "end": 53.21,
+  "seconds": 0.8,
+  "bytes": 6939,
+  "gain": 5.6
+ },
+ {
+  "file": "n29.mp3",
+  "label": "29、笑",
+  "start": 54.59,
+  "end": 55.59,
+  "seconds": 1.0,
+  "bytes": 8611,
+  "gain": 8.0
+ },
+ {
+  "file": "n30.mp3",
+  "label": "30、MAN!",
+  "start": 57.65,
+  "end": 58.45,
+  "seconds": 0.8,
+  "bytes": 6939,
+  "gain": 0.3
+ },
+ {
+  "file": "n31.mp3",
+  "label": "31、起飞",
+  "start": 60.1,
+  "end": 60.9,
+  "seconds": 0.8,
+  "bytes": 6939,
+  "gain": 0.1
+ },
+ {
+  "file": "n32.mp3",
+  "label": "32、喝东西2",
+  "start": 62.98,
+  "end": 63.33,
+  "seconds": 0.35,
+  "bytes": 3386,
+  "gain": 2.6
+ },
+ {
+  "file": "n33.mp3",
+  "label": "33、一大波僵尸即将来袭",
+  "start": 68.08,
+  "end": 69.33,
+  "seconds": 1.25,
+  "bytes": 10492,
+  "gain": 8.0
+ },
+ {
+  "file": "n34.mp3",
+  "label": "34、你又叹",
+  "start": 71.93,
+  "end": 72.83,
+  "seconds": 0.9,
+  "bytes": 7775,
+  "gain": -1.0
+ },
+ {
+  "file": "n35.mp3",
+  "label": "35、马",
+  "start": 73.75,
+  "end": 74.55,
+  "seconds": 0.8,
+  "bytes": 6939,
+  "gain": 3.6
+ }
+]
